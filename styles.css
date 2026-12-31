@@ -1348,3 +1348,15 @@ button {
     gap: 0.35rem;
   }
 }
+
+/* Hairline figures in Focus Areas */
+.pillar-figure {
+  --hairline-plate: var(--bg);
+  --hairline-hi: var(--accent);
+  --hairline-edge: var(--ink-secondary);
+  --hairline-mid: var(--muted);
+  --hairline-lo: var(--rule-strong);
+  max-width: 17rem;
+  aspect-ratio: 5 / 4;
+  margin-bottom: 1.25rem;
+}
