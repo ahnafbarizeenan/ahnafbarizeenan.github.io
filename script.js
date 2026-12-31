@@ -169,12 +169,12 @@
 
     function runCommand(raw) {
       const trimmed = raw.trim().replace(/^python3?\s+tracker\.py\s*/i, '');
-      if (!trimmed) return;
+      if (!trimmed) return false;
 
       if (trimmed === 'clear') {
         termOut.textContent = '';
         appendLine('Cleared preview. Try "list" or "add 250 food".', 'term-res');
-        return;
+        return true;
       }
 
       appendPrompt(trimmed);
@@ -185,14 +185,14 @@
         const label = parts.slice(2).join(' ');
         if (!Number.isFinite(amt)) {
           appendLine('Amount must be a number.', 'term-res');
-          return;
+          return false;
         }
         entries.push({ date: todayISO(), amount: amt, label: label });
         appendLine('Saved.', 'term-ok');
       } else if (parts.length === 1 && parts[0] === 'list') {
         if (entries.length === 0) {
           appendLine('Total: 0.00', 'term-total');
-          return;
+          return true;
         }
         let total = 0;
         entries.forEach(function (e) {
@@ -202,7 +202,25 @@
         appendLine('Total: ' + total.toFixed(2), 'term-total');
       } else {
         appendLine('Usage: add <amount> <label>  |  list  |  clear', 'term-res');
+        return false;
       }
+      return true;
+    }
+
+    /* Tick on the Run button when a command works, soft shake when it doesn't */
+    const runBtn = document.getElementById('terminal-run');
+    let feedbackTimer = 0;
+    function runWithFeedback(raw) {
+      const ok = runCommand(raw);
+      const el = ok ? runBtn : termForm;
+      const cls = ok ? 'is-done' : 'is-shaking';
+      if (!el) return;
+      clearTimeout(feedbackTimer);
+      runBtn.classList.remove('is-done');
+      termForm.classList.remove('is-shaking');
+      void el.offsetWidth; // restart the animation on repeated use
+      el.classList.add(cls);
+      feedbackTimer = setTimeout(function () { el.classList.remove(cls); }, 1300);
     }
 
     // Seed initial realistic session
@@ -211,13 +229,13 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         const cmd = chip.getAttribute('data-cmd');
-        if (cmd) runCommand(cmd);
+        if (cmd) runWithFeedback(cmd);
       });
     });
 
     termForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      runCommand(termInput.value);
+      runWithFeedback(termInput.value);
       termInput.value = '';
     });
   }

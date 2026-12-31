@@ -97,6 +97,13 @@
   <!-- Prevent theme flash -->
   <script>
     document.documentElement.classList.add('js');
+    /* Opening curtain: once per browser session */
+    try {
+      if (!sessionStorage.getItem('abz-curtain')) {
+        sessionStorage.setItem('abz-curtain', '1');
+        document.documentElement.classList.add('curtain');
+      }
+    } catch (e) {}
     (function () {
       try {
         var saved = localStorage.getItem('abz-theme');
@@ -115,7 +122,7 @@
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Ahnaf Bari Zeenan Home">ABZ<span class="brand-dot">.</span></a>
+      <a href="#top" class="brand" aria-label="Ahnaf Bari Zeenan Home"><span class="brand-mark">ABZ<span class="brand-dot">.</span></span><span class="brand-name" aria-hidden="true">Ahnaf Bari Zeenan</span></a>
 
       <div class="header-right">
         <nav aria-label="Primary navigation">
@@ -362,7 +369,10 @@
                 <span></span><span></span><span></span>
               </div>
               <span class="terminal-title">tracker.py — bash</span>
-              <span class="terminal-badge">Interactive</span>
+              <button type="button" id="terminal-grow" class="terminal-grow" aria-pressed="false" hidden>
+                <span class="terminal-grow-label">Expand</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>
+              </button>
             </div>
 
             <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
@@ -384,7 +394,7 @@
                 placeholder="Try: add 450 coffee  or  list"
                 spellcheck="false"
               >
-              <button type="submit" id="terminal-run" class="terminal-run">Run</button>
+              <button type="submit" id="terminal-run" class="terminal-run"><span class="run-label">Run</span><svg class="run-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></button>
             </form>
           </div>
         </div>
