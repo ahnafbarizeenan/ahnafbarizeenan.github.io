@@ -1,0 +1,66 @@
+/* Motion layer: original effects, no libraries. Paired with motion.js.
+   Everything is switched off for visitors who prefer reduced motion. */
+
+/* Without JavaScript nothing should stay hidden */
+html:not(.js) .reveal { opacity: 1; transform: none; }
+
+/* Debate rows: fixed last column so every row lines up */
+@media (min-width: 961px) {
+  .record-row { grid-template-columns: 7.5rem minmax(0, 1.05fr) minmax(0, 1.25fr) 5rem; }
+  .record-source { justify-self: end; }
+}
+
+/* Comfortable tap targets */
+.record-source, .back-top { position: relative; }
+.record-source::before, .back-top::before { content: ""; position: absolute; inset: -0.6rem -0.5rem; }
+
+/* Ledger-line backdrop behind the hero */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Headline words rise out of a mask */
+  .rise { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.16em; margin: 0 -0.08em -0.16em; }
+  .rise > * { display: inline-block; }
+  .hero-title .rise > * { animation: rise 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  .js .connect-heading .rise > * { transform: translateY(115%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
+  .js .is-visible .connect-heading .rise > * { transform: none; }
+
+  /* Hero copy follows, picture unveils */
+  .hero-lead, .hero-actions, .hero-meta { animation: lift 0.8s var(--ease) both 0.35s; }
+  .hero-actions { animation-delay: 0.45s; }
+  .hero-meta { animation-delay: 0.55s; }
+  .hero-frame { animation: unveil 1.2s var(--ease) both 0.15s; }
+
+  /* The statement inks in word by word as it is scrolled */
+  .ink-word { opacity: var(--ink-in, 1); transition: opacity 0.25s linear; }
+
+  /* Section rules draw themselves */
+  .js .section-header { position: relative; }
+  .js .section-header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1rem; height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--brass) 35%, transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) 0.15s;
+  }
+  .js .section-header.is-visible::after { transform: scaleX(1); }
+
+  /* Rows and columns arrive one after another */
+  .stagger.reveal { transition: opacity 0.7s var(--ease) var(--delay, 0ms), transform 0.7s var(--ease) var(--delay, 0ms), background-color 0.25s var(--ease); }
+}
+
+@keyframes rise { from { transform: translateY(115%); } }
+@keyframes lift { from { opacity: 0; transform: translateY(18px); } }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 10px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+
+/* Pointer effects, only where there is a real mouse */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ledger-row:hover, .record-row:hover {
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 75%), var(--accent-soft);
+  }
+  .btn-primary.is-magnetic { transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.18s ease-out; }
+  .btn-primary.is-magnetic, .btn-primary.is-magnetic:hover { transform: translate(var(--tx, 0), var(--ty, 0)); }
+  .hero-visual { perspective: 900px; }
+  .hero-frame { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
+  .social-link { background: linear-gradient(var(--accent-soft), var(--accent-soft)) left / 0% 100% no-repeat; transition: color 0.2s var(--ease), padding-left 0.25s var(--ease), background-size 0.45s var(--ease); }
+  .social-link:hover { background-size: 100% 100%; }
+}

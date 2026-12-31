@@ -96,6 +96,7 @@
 
   <!-- Prevent theme flash -->
   <script>
+    document.documentElement.classList.add('js');
     (function () {
       try {
         var saved = localStorage.getItem('abz-theme');
@@ -107,6 +108,7 @@
   </script>
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -173,7 +175,7 @@
             <span id="dhaka-clock" aria-live="off">BST (UTC+6)</span>
           </p>
 
-          <h1 class="hero-title">Ahnaf Bari <em>Zeenan</em></h1>
+          <h1 class="hero-title"><span class="rise"><span>Ahnaf</span></span> <span class="rise"><span style="--i:1">Bari</span></span> <span class="rise"><em style="--i:2">Zeenan</em></span></h1>
 
           <p class="hero-lead">
             Chartered Accountancy student (ICAB) and Article Student at Ali Chowdhury &amp; Co — educator, public speaker, and builder working across audit, AI, data science, Python, and content strategy.
@@ -640,6 +642,7 @@
     </section>
   </main>
 
+  <script src="motion.js" defer></script>
   <script src="script.js" defer></script>
   <script src="hairline.js" defer></script>
 </body>
