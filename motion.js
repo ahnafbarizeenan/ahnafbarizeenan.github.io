@@ -204,7 +204,7 @@
   canvas.setAttribute('aria-hidden', 'true');
   hero.prepend(canvas);
 
-  const GAP = 34;
+  const GAP = 32;
   let w = 0, h = 0, pull = 0, wantPull = 0, start = performance.now(), raf = 0, stroke = '';
 
   function readTheme() {

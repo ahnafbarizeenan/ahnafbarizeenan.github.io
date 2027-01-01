@@ -6,13 +6,13 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 
 /* Debate rows: fixed last column so every row lines up */
 @media (min-width: 961px) {
-  .record-row { grid-template-columns: 7.5rem minmax(0, 1.05fr) minmax(0, 1.25fr) 5rem; }
+  .record-row { grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.25fr) 5rem; }
   .record-source { justify-self: end; }
 }
 
 /* Comfortable tap targets */
 .record-source, .back-top { position: relative; }
-.record-source::before, .back-top::before { content: ""; position: absolute; inset: -0.6rem -0.5rem; }
+.record-source::before, .back-top::before { content: ""; position: absolute; inset: -0.5rem; }
 
 /* Ledger-line backdrop behind the hero */
 .hero { position: relative; isolation: isolate; overflow: hidden; }
@@ -30,7 +30,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .hero-lead, .hero-actions, .hero-meta { animation: lift 0.8s var(--ease) both 0.35s; }
   .hero-actions { animation-delay: 0.45s; }
   .hero-meta { animation-delay: 0.55s; }
-  .hero-frame { animation: unveil 1.2s var(--ease) both 0.15s; }
+  .hero-frame { animation: unveil 1.2s var(--ease) backwards 0.15s; }
 
   /* The statement inks in word by word as it is scrolled */
   .ink-word { opacity: var(--ink-in, 1); transition: opacity 0.25s linear; }
@@ -50,31 +50,28 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 
 @keyframes rise { from { transform: translateY(115%); } }
 @keyframes lift { from { opacity: 0; transform: translateY(18px); } }
-@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 10px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 24px); } to { clip-path: inset(0 0 0 0 round 24px); } }
 
 /* Pointer effects, only where there is a real mouse */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ledger-row:hover, .record-row:hover {
-    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 75%), var(--accent-soft);
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 75%), var(--glass-raised);
   }
   .btn-primary.is-magnetic { transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.18s ease-out; }
   .btn-primary.is-magnetic, .btn-primary.is-magnetic:hover { transform: translate(var(--tx, 0), var(--ty, 0)); }
   .hero-visual { perspective: 900px; }
   .hero-frame { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
-  .social-link { background: linear-gradient(var(--accent-soft), var(--accent-soft)) left / 0% 100% no-repeat; transition: color 0.2s var(--ease), padding-left 0.25s var(--ease), background-size 0.45s var(--ease); }
-  .social-link:hover { background-size: 100% 100%; }
 }
 
 /* ---- Growing card ---- */
 .terminal-grow {
-  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.75rem; padding: 0 0.4rem; margin-right: -0.4rem;
-  font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--term-green); border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2rem; padding: 0 0.5rem;
+  color: var(--term-green); border-radius: var(--radius-sm);
 }
 .terminal-grow[hidden] { display: none; }
 .terminal-grow:hover { background: hsla(160, 48%, 62%, 0.12); }
 .terminal-grow svg { width: 11px; height: 11px; }
 .work-feature.is-grown { grid-template-columns: minmax(0, 1fr); }
-.is-grown .terminal { font-size: 0.95rem; }
 .is-grown .terminal-output { min-height: 20rem; max-height: 26rem; }
 .terminal { view-transition-name: tracker; }
 ::view-transition-group(tracker) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
@@ -87,7 +84,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .has-name .brand-name { opacity: 1; }
 
 /* ---- Button to tick ---- */
-.terminal-run { position: relative; min-width: 3rem; min-height: 1.75rem; }
+.terminal-run { position: relative; min-width: 3rem; min-height: 2.5rem; }
 .run-tick { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; opacity: 0; }
 .run-tick path { stroke-dasharray: 16; stroke-dashoffset: 16; }
 .is-done .run-label { opacity: 0; }
@@ -99,7 +96,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .has-glide { position: relative; }
 .has-glide .nav-link::after { display: none; }
 .nav-glide { position: absolute; left: 0; bottom: -2px; width: 100px; height: 1.5px; background: var(--accent); transform-origin: left; opacity: 0; pointer-events: none; }
-@media (max-width: 720px) { .nav-glide { display: none; } }
+@media (max-width: 960px) { .nav-glide { display: none; } }
 
 @media print { .reveal { opacity: 1 !important; transform: none !important; } }
 

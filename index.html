@@ -139,7 +139,10 @@
         </nav>
 
         <div class="header-controls">
-          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Change theme: light, ambient, dark">
+            <svg class="theme-icon-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="9" cy="9.5" r="6"/><circle cx="15" cy="9.5" r="6"/><circle cx="12" cy="15" r="6"/>
+            </svg>
             <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
@@ -597,9 +600,7 @@
       <div class="container">
         <div class="connect-grid reveal">
           <div>
-            <p class="section-label" style="margin-bottom: 1.25rem;">
-              <span class="section-num">06</span><span>Connect</span>
-            </p>
+            <p class="section-num connect-num">06</p>
             <h2 class="connect-heading">Let’s start a <em>conversation.</em></h2>
             <p class="connect-lead">
               Always open to connecting, collaborating, or simply saying hello — with fellow CA students, finance professionals, AI &amp; data builders, writers, and debaters.

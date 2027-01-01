@@ -10,16 +10,16 @@
   const themeBtn = document.getElementById('theme-toggle');
 
   if (themeBtn) {
+    const themes = ['light', 'ambient', 'dark'];
+    const current = function () { return Math.max(0, themes.indexOf(root.getAttribute('data-theme'))); };
+    const following = function () { return themes[(current() + 1) % themes.length]; };
     function syncThemeButton() {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute('aria-label', 'Theme: ' + themes[current()] + '. Switch to ' + following());
     }
     syncThemeButton();
 
     themeBtn.addEventListener('click', function () {
-      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
+      const next = following();
       root.setAttribute('data-theme', next);
       syncThemeButton();
       try {
