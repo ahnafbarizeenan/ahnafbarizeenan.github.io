@@ -1,0 +1,18 @@
+# Tells Bing and the other IndexNow search engines which pages exist, each time the sitemap changes.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 120  # let GitHub Pages finish publishing first
+          site=https://ahnafbarizeenan.github.io
+          urls=$(curl -fsS "$site/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --argjson u "$urls" '{host:"ahnafbarizeenan.github.io",key:"9f87defe095114bb2a90c9d4291158f4",urlList:$u}' |
+            curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @-

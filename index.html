@@ -28,63 +28,88 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ahnaf Bari Zeenan",
-    "url": "https://ahnafbarizeenan.github.io/",
-    "image": "https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg",
-    "jobTitle": "Article Student (Chartered Accountancy)",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Ali Chowdhury & Co"
-    },
-    "affiliation": [
+    "@graph": [
       {
-        "@type": "Organization",
-        "name": "Institute of Chartered Accountants of Bangladesh (ICAB)"
+        "@type": "WebSite",
+        "@id": "https://ahnafbarizeenan.github.io/#website",
+        "url": "https://ahnafbarizeenan.github.io/",
+        "name": "Ahnaf Bari Zeenan",
+        "inLanguage": "en"
       },
       {
-        "@type": "CollegeOrUniversity",
-        "name": "North South University"
+        "@type": "ProfilePage",
+        "@id": "https://ahnafbarizeenan.github.io/#profile",
+        "url": "https://ahnafbarizeenan.github.io/",
+        "name": "Ahnaf Bari Zeenan",
+        "isPartOf": {
+          "@id": "https://ahnafbarizeenan.github.io/#website"
+        },
+        "mainEntity": {
+          "@id": "https://ahnafbarizeenan.github.io/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Ahnaf Bari Zeenan",
+        "url": "https://ahnafbarizeenan.github.io/",
+        "image": "https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg",
+        "jobTitle": "Article Student (Chartered Accountancy)",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Ali Chowdhury & Co"
+        },
+        "affiliation": [
+          {
+            "@type": "Organization",
+            "name": "Institute of Chartered Accountants of Bangladesh (ICAB)"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "North South University"
+          }
+        ],
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Dhaka, Bangladesh"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        },
+        "award": [
+          "Joint Best Speaker (college level), BUTEXDC National Debate Fest 2022"
+        ],
+        "knowsAbout": [
+          "Chartered Accountancy",
+          "Audit",
+          "Taxation",
+          "Finance",
+          "FinTech",
+          "Artificial Intelligence",
+          "Data Science",
+          "Machine Learning",
+          "Data Analytics",
+          "Business Intelligence",
+          "Python",
+          "Content Strategy",
+          "SEO",
+          "Digital Marketing",
+          "Public Speaking",
+          "Competitive Debating",
+          "Debate Coaching"
+        ],
+        "sameAs": [
+          "https://github.com/ahnafbarizeenan",
+          "https://www.linkedin.com/in/ahnaf-bari-zeenan/",
+          "https://x.com/ahnafbarizeenan",
+          "https://dev.to/ahnafbarizeenan",
+          "https://www.instagram.com/ahnafbarizeenan",
+          "https://about.me/ahnafbarizeenan",
+          "https://medium.com/@ahnafbarizeenan"
+        ],
+        "@id": "https://ahnafbarizeenan.github.io/#person"
       }
-    ],
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Dhaka, Bangladesh"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Dhaka",
-      "addressCountry": "BD"
-    },
-    "award": [
-      "Joint Best Speaker (college level), BUTEXDC National Debate Fest 2022"
-    ],
-    "knowsAbout": [
-      "Chartered Accountancy",
-      "Audit",
-      "Taxation",
-      "Finance",
-      "FinTech",
-      "Artificial Intelligence",
-      "Data Science",
-      "Machine Learning",
-      "Data Analytics",
-      "Business Intelligence",
-      "Python",
-      "Content Strategy",
-      "SEO",
-      "Digital Marketing",
-      "Public Speaking",
-      "Competitive Debating",
-      "Debate Coaching"
-    ],
-    "sameAs": [
-      "https://github.com/ahnafbarizeenan",
-      "https://www.linkedin.com/in/ahnaf-bari-zeenan/",
-      "https://x.com/ahnafbarizeenan",
-      "https://dev.to/ahnafbarizeenan",
-      "https://www.instagram.com/ahnafbarizeenan",
-      "https://about.me/ahnafbarizeenan"
     ]
   }
   </script>
@@ -198,6 +223,7 @@
           <div>
             <dt>Writing</dt>
             <dd><a href="/blog/" class="inline-arrow-link">Articles on accounting, Excel and studying CA</a></dd>
+            <dd><a href="/blog/questions.html" class="inline-arrow-link">Questions I’ve answered</a></dd>
           </div>
         </dl>
       </div>

@@ -1,6 +1,7 @@
-"""Builds /blog/, /blog/feed.xml and sitemap.xml from _blog/posts/YYYY-MM-DD-slug.md.
+"""Builds /blog/, /blog/questions.html, /blog/feed.xml and sitemap.xml from _blog/posts/YYYY-MM-DD-slug.md.
 Run from anywhere: python3 _blog/build.py   (needs: pip install markdown)
-Each post: front matter with `description`, then `# Title`, then an *intro line*, then the article."""
+Each post: front matter with `description`, then `# Title`, then an *intro line*, then the article.
+Every `## heading` that ends in ? is also listed on the questions page with the answer under it."""
 import datetime, html, json, pathlib, re, email.utils
 import markdown
 
@@ -18,8 +19,8 @@ for f in sorted((root / "_blog/posts").glob("*.md")):
     assert m and title.startswith("# ") and head.startswith("description: "), f.name
     posts.append(dict(date=datetime.date.fromisoformat(m[1]), slug=m[2], title=title[2:].strip(),
                       desc=head[len("description: "):].strip(), url=f"{SITE}/blog/{m[2]}.html",
-                      body=markdown.markdown(rest.strip(), extensions=["sane_lists", "tables", "fenced_code"])))
-assert len({p["slug"] for p in posts}) == len(posts), "duplicate slug"
+                      body=markdown.markdown(rest.strip(), extensions=["sane_lists", "tables", "fenced_code", "toc"])))
+assert len({p["slug"] for p in posts} | {"questions"}) == len(posts) + 1, "duplicate slug"
 posts.sort(key=lambda p: p["date"], reverse=True)
 
 NAV = [("About", "/#about"), ("Work", "/#work"), ("Blog", "/blog/"), ("Connect", "/#connect")]
@@ -52,7 +53,7 @@ def page(title, desc, url, main, extra=""):
     }})();
   </script>
   <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/blog/blog.css?v=4">
+  <link rel="stylesheet" href="/blog/blog.css?v=5">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -75,8 +76,8 @@ def page(title, desc, url, main, extra=""):
 out = root / "blog"
 for p in posts:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-          "datePublished": str(p["date"]), "mainEntityOfPage": p["url"], "image": f"{SITE}/images/ahnaf-bari-zeenan.jpg",
-          "author": {"@type": "Person", "name": "Ahnaf Bari Zeenan", "url": f"{SITE}/"}}
+          "datePublished": str(p["date"]), "dateModified": str(p["date"]), "inLanguage": "en", "mainEntityOfPage": p["url"], "image": f"{SITE}/images/ahnaf-bari-zeenan.jpg",
+          "author": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Ahnaf Bari Zeenan", "url": f"{SITE}/"}}
     extra = (f'  <meta property="og:type" content="article">\n  <meta property="article:published_time" content="{p["date"]}">\n'
              f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n')
     more = "".join(f'<li><a href="/blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in [q for q in posts if q is not p][:3])
@@ -89,7 +90,71 @@ items = "\n".join(f'<li><a href="/blog/{p["slug"]}.html"><h2>{e(p["title"])}</h2
                   f'<time datetime="{p["date"]}">{nice(p["date"])}</time></a></li>' for p in posts)
 desc = "Articles by Ahnaf Bari Zeenan, a CA student in Dhaka, on accounting, audit, studying CA in Bangladesh, Excel, Python and AI."
 (out / "index.html").write_text(page("Blog | Ahnaf Bari Zeenan", desc, f"{SITE}/blog/",
-    f'<h1 class="blog-title">Blog</h1>\n<p class="blog-lead">I write about accounting, audit and studying CA in Bangladesh, plus Excel, Python and AI for finance work.</p>\n<ul class="post-list">\n{items}\n</ul>',
+    f'<h1 class="blog-title">Blog</h1>\n<p class="blog-lead">I write about accounting, audit and studying CA in Bangladesh, plus Excel, Python and AI for finance work. You can also <a class="inline-arrow-link" href="/blog/questions.html">search the questions I’ve answered</a>.</p>\n<ul class="post-list">\n{items}\n</ul>',
+    '  <meta property="og:type" content="website">\n'), encoding="utf-8")
+
+ABOUT = [
+    ("who-is-ahnaf-bari-zeenan", "Who is Ahnaf Bari Zeenan?", "I’m a Chartered Accountancy student at ICAB and an article student at Ali Chowdhury &amp; Co in Dhaka, Bangladesh. I’m also doing a BBA at North South University.", "/#about"),
+    ("what-has-he-built", "What has Ahnaf Bari Zeenan built?", "Two small Python tools. One finds invoices that may have been recorded or paid twice, and the other keeps track of daily expenses.", "/#work"),
+    ("debate-results", "What are Ahnaf Bari Zeenan’s debate results?", "I was joint Best Speaker at college level at the BUTEXDC National Debate Fest 2022. I’ve also debated for North South University, and the results are listed with links to the tournament tabs.", "/#debate"),
+    ("how-to-contact", "How can I contact Ahnaf Bari Zeenan?", "Send me a message on LinkedIn. That works for CA students, people in audit or finance, and anyone who needs a debate coach.", "/#connect"),
+]
+
+def qa(question, answer, link, label, id_=""):
+    return f'<article class="qa"{f' id="{id_}"' if id_ else ""}><h3>{question}</h3>\n{answer}\n<p><a href="{link}">{label}</a></p></article>'
+
+def questions(p):
+    """Each question heading with the first block under it, plus the list if that block introduces one."""
+    found = []
+    for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>\s*(.*?)(?=<h2|\Z)', p["body"], re.S):
+        a = re.match(r"<p>.*?</p>(?:(?<=:</p>)\s*<(ul|ol)>.*?</\1>)?", m[3], re.S)
+        q = re.sub(r"^\d+\. ", "", m[2])
+        if a and q.endswith("?"):
+            found.append(qa(q, a[0], f'/blog/{p["slug"]}.html#{m[1]}', "Read the full answer"))
+    return found
+
+groups = [(e(p["title"]), questions(p)) for p in posts] + [("About me", [qa(q, f"<p>{a}</p>", l, "See it on my home page", i) for i, q, a, l in ABOUT])]
+body = "\n".join(f'<section class="qa-group"><h2>{t}</h2>\n' + "\n".join(qs) + "</section>" for t, qs in groups if qs)
+(out / "questions.html").write_text(page("CA, Audit and Excel Questions Answered | Ahnaf Bari Zeenan",
+    "Short answers to questions people search about studying CA in Bangladesh, ICAB, audit, Excel and Python, from a CA student in Dhaka.",
+    f"{SITE}/blog/questions.html",
+    '''<article class="post">
+<h1>Questions about CA, audit and Excel</h1>
+<p>These are short answers from my articles. Each one links to the full version, with its sources. The articles were written with the assistance of AI.</p>
+<div class="qa-search" id="qa-search" hidden><label for="qa-input">Search the questions</label><input type="search" id="qa-input" placeholder="Try: CA fees" autocomplete="off"></div>
+<p id="qa-status" role="status"></p>
+''' + body + '''
+</article>
+<script>
+(function () {
+  var input = document.getElementById('qa-input'), status = document.getElementById('qa-status');
+  var groups = [].slice.call(document.querySelectorAll('.qa-group'));
+  document.getElementById('qa-search').hidden = false;
+  // First match the question and answer; if nothing fits, let the article title count too.
+  function run() {
+    var words = input.value.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\\s+/).filter(Boolean)
+      .map(function (w) { return w.length > 3 ? w.replace(/s$/, '') : w; });
+    var total = filter(words, false) || filter(words, true);
+    status.textContent = !words.length ? '' : total ? total + (total === 1 ? ' answer' : ' answers') : 'I haven’t answered that one yet.';
+  }
+  function filter(words, useTitle) {
+    var total = 0;
+    groups.forEach(function (g) {
+      var title = g.querySelector('h2').textContent, shown = 0;
+      g.querySelectorAll('.qa').forEach(function (q) {
+        var text = ((useTitle ? title + ' ' : '') + q.textContent).toLowerCase();
+        q.hidden = !words.every(function (w) { return text.indexOf(w) > -1; });
+        if (!q.hidden) shown++;
+      });
+      g.hidden = !shown; total += shown;
+    });
+    return total;
+  }
+  input.addEventListener('input', run);
+  var q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q; run(); }
+})();
+</script>''',
     '  <meta property="og:type" content="website">\n'), encoding="utf-8")
 
 rss = "".join(f'<item><title>{e(p["title"])}</title><link>{p["url"]}</link><guid>{p["url"]}</guid><description>{e(p["desc"])}</description>'
@@ -97,7 +162,7 @@ rss = "".join(f'<item><title>{e(p["title"])}</title><link>{p["url"]}</link><guid
 (out / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Ahnaf Bari Zeenan</title><link>{SITE}/blog/</link><description>{e(desc)}</description>\n{rss}</channel></rss>\n', encoding="utf-8")
 
 last = str(posts[0]["date"])
-urls = [(f"{SITE}/", last), (f"{SITE}/blog/", last)] + [(p["url"], str(p["date"])) for p in posts]
+urls = [(f"{SITE}/", last), (f"{SITE}/blog/", last), (f"{SITE}/blog/questions.html", last)] + [(p["url"], str(p["date"])) for p in posts]
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n", encoding="utf-8")
 print("built", len(posts), "posts")
