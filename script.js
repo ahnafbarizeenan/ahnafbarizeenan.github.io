@@ -1,54 +1,11 @@
 /* ==========================================================================
-   Ahnaf Bari Zeenan — Subtle interactions, theme toggle & CLI preview
+   Ahnaf Bari Zeenan — Subtle interactions, theme & CLI preview
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  /* 1. Theme Toggle */
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('theme-toggle');
-
-  if (themeBtn) {
-    const themes = ['light', 'ambient', 'dark'];
-    const current = function () { return Math.max(0, themes.indexOf(root.getAttribute('data-theme'))); };
-    const following = function () { return themes[(current() + 1) % themes.length]; };
-    function syncThemeButton() {
-      themeBtn.setAttribute('aria-label', 'Theme: ' + themes[current()] + '. Switch to ' + following());
-    }
-    syncThemeButton();
-
-    themeBtn.addEventListener('click', function () {
-      const next = following();
-      root.setAttribute('data-theme', next);
-      syncThemeButton();
-      try {
-        localStorage.setItem('abz-theme', next);
-      } catch (e) {}
-    });
-  }
-
-  /* 2. Mobile Navigation Drawer */
-  const menuBtn = document.getElementById('menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
-
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', function () {
-      const isOpen = mobileNav.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    });
-
-    mobileNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mobileNav.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open navigation menu');
-      });
-    });
-  }
-
-  /* 3. Scroll Progress Hairline & Active Section Nav */
+  /* 1. Scroll Progress Hairline & Active Section Nav */
   const progressBar = document.getElementById('scroll-progress');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const sections = navLinks
@@ -85,7 +42,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 4. Interactive Python Expense Tracker CLI Preview */
+  /* 2. Interactive Python Expense Tracker CLI Preview */
   const termOut = document.getElementById('terminal-output');
   const termForm = document.getElementById('terminal-form');
   const termInput = document.getElementById('terminal-input');

@@ -172,6 +172,7 @@ body::after {
 .site-header,
 .hero-meta,
 .ledger,
+.debate-table,
 .social-list,
 .post-list,
 .post,
@@ -188,12 +189,14 @@ body::after {
 .ledger,
 .hero-meta,
 .social-list,
-.post-list {
+.post-list,
+.debate-table {
   position: relative;
   padding: 0.5rem;
 }
 
 .ledger::before,
+.debate-table::before,
 .hero-meta::before,
 .social-list::before,
 .post-list::before {
@@ -216,23 +219,26 @@ img {
   height: auto;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* In a layer so that Astryx components can style their own buttons and links */
+@layer reset {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
 }
 
 .sr-only {
@@ -408,40 +414,6 @@ button {
 
 .menu-btn {
   display: none;
-}
-
-/* Mobile drawer */
-.mobile-nav {
-  display: none;
-  border-top: 1px solid var(--rule);
-  padding: 0.5rem 1.5rem 1rem;
-}
-
-.mobile-nav.is-open {
-  display: block;
-}
-
-.mobile-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.mobile-nav a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 0;
-  font-size: var(--text-body);
-  font-weight: 500;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-secondary);
-}
-
-.mobile-nav li:last-child a {
-  border-bottom: none;
 }
 
 /* ==========================================================================
@@ -1076,3 +1048,22 @@ button {
   margin-bottom: 1.5rem;
 }
 
+/* Debate results: the Astryx table replaces the list on wide screens */
+.debate-table,
+.has-debate-table #debate .ledger {
+  display: none;
+}
+
+.has-debate-table .debate-table {
+  display: block;
+}
+
+.debate-team {
+  display: block;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .has-debate-table #debate .ledger { display: block; }
+  .has-debate-table .debate-table { display: none; }
+}
