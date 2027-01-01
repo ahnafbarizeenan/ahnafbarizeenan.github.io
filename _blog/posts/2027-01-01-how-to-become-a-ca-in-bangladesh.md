@@ -1,5 +1,6 @@
 ---
 description: How to become a CA in Bangladesh through ICAB: who can apply, how long articleship takes, the 17 exam papers, fees and student allowances.
+seo_title: How to Become a CA in Bangladesh: ICAB Rules, Fees, Exams
 ---
 # How to Become a Chartered Accountant (CA) in Bangladesh: ICAB Entry Rules, Fees and Exams
 

@@ -1,5 +1,6 @@
 ---
 description: Eight Excel formulas for accounting students, with audit examples for monthly totals, matching, duplicate invoices and cut-off dates.
+seo_title: Excel Formulas for Accountants: 8 to Learn First
 ---
 # Excel Formulas for Accountants: 8 to Learn First, With Audit Examples
 

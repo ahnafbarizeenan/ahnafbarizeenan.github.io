@@ -1,6 +1,6 @@
 """Builds /blog/, /blog/questions.html, /blog/feed.xml, sitemap.xml and the latest articles on the home page from _blog/posts/YYYY-MM-DD-slug.md.
 Run from anywhere: python3 _blog/build.py   (needs: pip install markdown)
-Each post: front matter with `description`, then `# Title`, then an *intro line*, then the article.
+Each post: front matter with `description` and `seo_title` (60 characters at most, used for the search result and browser tab), then `# Title`, then an *intro line*, then the article.
 Every `## heading` that ends in ? is also listed on the questions page with the answer under it."""
 import datetime, html, json, pathlib, re, email.utils
 import markdown
@@ -17,8 +17,9 @@ for f in sorted((root / "_blog/posts").glob("*.md")):
     _, head, body = f.read_text(encoding="utf-8").split("---\n", 2)
     title, rest = body.strip().split("\n", 1)
     assert m and title.startswith("# ") and head.startswith("description: "), f.name
+    meta = dict(l.split(": ", 1) for l in head.strip().split("\n"))
     posts.append(dict(date=datetime.date.fromisoformat(m[1]), slug=m[2], title=title[2:].strip(),
-                      desc=head[len("description: "):].strip(), url=f"{SITE}/blog/{m[2]}.html",
+                      desc=meta["description"].strip(), seo=meta.get("seo_title", title[2:]).strip(), url=f"{SITE}/blog/{m[2]}.html",
                       body=markdown.markdown(rest.strip(), extensions=["sane_lists", "tables", "fenced_code", "toc"])))
 assert len({p["slug"] for p in posts} | {"questions"}) == len(posts) + 1, "duplicate slug"
 posts.sort(key=lambda p: p["date"], reverse=True)
@@ -82,13 +83,16 @@ for p in posts:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
           "datePublished": str(p["date"]), "dateModified": str(p["date"]), "inLanguage": "en", "mainEntityOfPage": p["url"], "image": f"{SITE}/images/ahnaf-bari-zeenan.jpg",
           "author": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Ahnaf Bari Zeenan", "url": f"{SITE}/"}}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u}
+        for i, (n, u) in enumerate([("Home", f"{SITE}/"), ("Blog", f"{SITE}/blog/"), (p["title"], p["url"])], 1)]}
     extra = (f'  <meta property="og:type" content="article">\n  <meta property="article:published_time" content="{p["date"]}">\n'
-             f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n')
+             f'  <script type="application/ld+json">{json.dumps([ld, crumbs], ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n')
     more = "".join(f'<li><a href="/blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in [q for q in posts if q is not p][:3])
-    main = (f'    <article class="post">\n<h1>{e(p["title"])}</h1>\n<p class="post-meta">Ahnaf Bari Zeenan · '
+    main = (f'    <article class="post">\n<h1>{e(p["title"])}</h1>\n<p class="post-meta"><a href="/" rel="author">Ahnaf Bari Zeenan</a> · '
             f'<time datetime="{p["date"]}">{nice(p["date"])}</time></p>\n{p["body"]}\n    </article>\n'
             + (f'    <aside class="post-more"><h2>More articles</h2><ul>{more}</ul></aside>' if more else ""))
-    (out / f'{p["slug"]}.html').write_text(page(p["title"], p["desc"], p["url"], main, extra), encoding="utf-8")
+    (out / f'{p["slug"]}.html').write_text(page(p["seo"], p["desc"], p["url"], main, extra), encoding="utf-8")
 
 items = "\n".join(f'<li><a href="/blog/{p["slug"]}.html"><h2>{e(p["title"])}</h2><p>{e(p["desc"])}</p>'
                   f'<time datetime="{p["date"]}">{nice(p["date"])}</time></a></li>' for p in posts)
