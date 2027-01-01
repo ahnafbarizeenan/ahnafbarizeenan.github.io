@@ -23,7 +23,7 @@ for f in sorted((root / "_blog/posts").glob("*.md")):
 assert len({p["slug"] for p in posts} | {"questions"}) == len(posts) + 1, "duplicate slug"
 posts.sort(key=lambda p: p["date"], reverse=True)
 
-NAV = [("About", "/#about"), ("Work", "/#work"), ("Blog", "/blog/"), ("Connect", "/#connect")]
+NAV = [("Work", "/#work"), ("About", "/#about"), ("Blog", "/blog/"), ("Connect", "/#connect")]
 
 CONTROLS = re.search(r'<div class="header-controls ax".*?</div>', (root / "index.html").read_text(encoding="utf-8"), re.S)[0]  # same buttons as the home page
 
@@ -47,21 +47,21 @@ def page(title, desc, url, main, extra=""):
   <meta name="twitter:card" content="summary">
 {extra}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..100,400..700;1,100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {{
       var t; try {{ t = localStorage.getItem('abz-theme'); }} catch (e) {{}}
       document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     }})();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=6">
-  <link rel="stylesheet" href="/blog/blog.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/blog/blog.css?v=7">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand" aria-label="Ahnaf Bari Zeenan Home">ABZ<span class="brand-dot">.</span></a>
+      <a href="/" class="brand" aria-label="Ahnaf Bari Zeenan Home">Ahnaf Bari Zeenan</a>
       <nav aria-label="Primary navigation"><ul class="nav-links blog-nav">{nav}</ul></nav>
       {CONTROLS}
     </div>

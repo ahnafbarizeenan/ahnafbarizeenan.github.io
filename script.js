@@ -5,8 +5,7 @@
 (function () {
   'use strict';
 
-  /* 1. Scroll Progress Hairline & Active Section Nav */
-  const progressBar = document.getElementById('scroll-progress');
+  /* 1. Active Section Nav */
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const sections = navLinks
     .map(function (link) {
@@ -16,12 +15,6 @@
     .filter(Boolean);
 
   function onScroll() {
-    if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      progressBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(2) + '%';
-    }
-
     const probe = window.scrollY + Math.min(window.innerHeight * 0.38, 280);
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
     let activeId = '';

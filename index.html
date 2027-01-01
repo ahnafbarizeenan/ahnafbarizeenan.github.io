@@ -10,8 +10,8 @@
   <meta name="author" content="Ahnaf Bari Zeenan">
   <link rel="canonical" href="https://ahnafbarizeenan.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13161B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10132B" media="(prefers-color-scheme: dark)">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -117,7 +117,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..700&family=JetBrains+Mono:wght@400;500&family=Kalam&display=swap" rel="stylesheet">
 
   <!-- Prevent theme flash -->
   <script>
@@ -132,15 +132,14 @@
   </script>
 
   <link rel="alternate" type="application/rss+xml" title="Ahnaf Bari Zeenan's blog" href="/blog/feed.xml">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="motion.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Ahnaf Bari Zeenan Home"><span class="brand-mark">ABZ<span class="brand-dot">.</span></span><span class="brand-name" aria-hidden="true">Ahnaf Bari Zeenan</span></a>
+      <a href="#top" class="brand" aria-label="Ahnaf Bari Zeenan Home">Ahnaf Bari Zeenan</a>
 
       <div class="header-right">
         <nav aria-label="Primary navigation">
@@ -167,46 +166,50 @@
         </div>
       </div>
     </div>
-
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
+      <div class="container">
+        <h1 class="hero-title"><span>Ahnaf</span> <span>Bari</span> <span>Zeenan</span></h1>
+        <div class="hero-row">
+          <div class="hero-content">
+            <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh. I wrote a tool that finds invoices that may have been paid twice.</p>
+            <div class="hero-actions">
+              <a href="#work" id="cta-work" class="btn-primary">Try the invoice checker</a>
+              <a href="#debate" id="cta-debate" class="link-quiet">Debate results</a>
+            </div>
+          </div>
           <img class="hero-photo" src="images/ahnaf-bari-zeenan.jpg" alt="Ahnaf Bari Zeenan, smiling, in a navy blazer and white shirt" width="800" height="800" fetchpriority="high">
-          <h1 class="hero-title">Ahnaf Bari Zeenan</h1>
-          <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh. I wrote a tool that finds invoices that may have been paid twice, and you can try it below.</p>
-          <div class="hero-actions">
-            <a href="#work" id="cta-work" class="btn-primary">Try the invoice checker</a>
-            <a href="#debate" id="cta-debate" class="link-quiet">Debate results</a>
-          </div>
         </div>
-
-        <dl class="hero-meta">
-          <div>
-            <dt>Work</dt>
-            <dd>Article student at Ali Chowdhury &amp; Co, since July 2026</dd>
-          </div>
-          <div>
-            <dt>Studying</dt>
-            <dd>CA at ICAB, and a BBA at North South University</dd>
-          </div>
-          <div>
-            <dt>Debate</dt>
-            <dd>Joint Best Speaker at college level, BUTEXDC National Debate Fest 2022</dd>
-          </div>
-          <div>
-            <dt>Writing</dt>
-            <dd><a href="/blog/" class="inline-arrow-link">Articles on accounting, Excel and studying CA</a></dd>
-            <dd><a href="/blog/questions.html" class="inline-arrow-link">Questions I’ve answered</a></dd>
-          </div>
-        </dl>
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="scene" id="scene" aria-labelledby="scene-title">
+      <div class="scene-stage">
+        <div class="scene-words">
+          <h2 class="scene-line" id="scene-title">Here are eight sample invoices.</h2>
+          <p class="scene-line">Some may be the same bill, entered twice.</p>
+          <p class="scene-line">My tool pairs them up and says why.</p>
+        </div>
+        <div class="slips" aria-hidden="true">
+          <div class="slip slip-a" data-pair="0"><strong>Sample Paper Ltd</strong><span>No. <b>INV-001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>5 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-b" data-pair="0"><strong>Sample Paper Ltd</strong><span>No. <b>inv 001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>19 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-a" data-pair="1"><strong>Example Transport</strong><span>No. <b>T-210</b></span><span>Date <b>8 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-b" data-pair="1"><strong>Example Transport</strong><span>No. <b>T-214</b></span><span>Date <b>11 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-a" data-pair="2"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>2 Feb 2026</b></span><span class="slip-total">Total <b>980.50</b></span></div>
+          <div class="slip slip-b" data-pair="2"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>3 Feb 2026</b></span><span class="slip-total">Total <b>890.50</b></span></div>
+          <div class="slip slip-a" data-pair="3"><strong>Test Catering</strong><span>No. <b>C-15</b></span><span>Date <b>10 Jan 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
+          <div class="slip slip-b" data-pair="3"><strong>Test Catering</strong><span>No. <b>C-31</b></span><span>Date <b>10 Mar 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
+          <p class="why" data-pair="0">Same number and amount</p>
+          <p class="why" data-pair="1">Same amount, three days apart</p>
+          <p class="why" data-pair="2">Same number, different amount</p>
+          <p class="why" data-pair="3">Two months apart, so not flagged</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band band-pink" id="work">
       <div class="container">
         <h2 class="section-title">Work</h2>
         <div class="checker" id="invoice-checker">
@@ -311,13 +314,35 @@
     </section>
 
     <section class="section" id="about">
-      <div class="container">
-        <h2 class="section-title">About me</h2>
-        <div class="about-copy">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title">About me</h2>
+          <div class="about-copy">
           <p>I’m training in audit, assurance and taxation at Ali Chowdhury &amp; Co as part of the Chartered Accountancy (CA) course at the Institute of Chartered Accountants of Bangladesh (ICAB).</p>
-          <p>I’m learning Python and data analysis alongside it. So far I’ve used them for two small tools: one looks for invoices that may have been paid twice, and the other keeps track of daily expenses. I’d like to work where audit and AI meet.</p>
+          <p>I’m learning Python and data analysis alongside it. So far I’ve used them for two small tools: one looks for invoices that may have been paid twice, and the other keeps track of daily expenses.</p>
           <p>I’ve debated for North South University, and I coach debaters and teach public speaking. I also write about accounting, and I’m learning SEO and content strategy as I go.</p>
+          </div>
         </div>
+        <dl class="facts">
+          <div>
+            <dt>Work</dt>
+            <dd>Article student at Ali Chowdhury &amp; Co, since July 2026</dd>
+          </div>
+          <div>
+            <dt>Studying</dt>
+            <dd>CA at ICAB, and a BBA at North South University</dd>
+          </div>
+          <div>
+            <dt>Debate</dt>
+            <dd>Joint Best Speaker at college level, BUTEXDC National Debate Fest 2022</dd>
+          </div>
+          <div>
+            <dt>Writing</dt>
+            <dd><a href="/blog/" class="inline-arrow-link">Articles on accounting, Excel and studying CA</a></dd>
+            <dd><a href="/blog/questions.html" class="inline-arrow-link">Questions I’ve answered</a></dd>
+          </div>
+        </dl>
+        <p class="aim" data-ink>I’d like to work where audit and AI meet.</p>
       </div>
     </section>
 
@@ -353,13 +378,13 @@
       </div>
     </section>
 
-    <section class="section" id="debate">
+    <section class="section band band-ink" id="debate">
       <div class="container">
         <h2 class="section-title">Debate results</h2>
-        <div class="debate-table ax" id="debate-table"></div>
-        <div class="ledger">
+        <div class="year">
+          <p class="year-number">2026</p>
+          <div class="year-rows">
           <article class="record-row">
-            <span class="ledger-period">2026</span>
             <div class="record-event">
               <h3>KUET Open 2026</h3>
               <p class="record-org">Open BP · Unhinged Baby Sharks</p>
@@ -371,9 +396,12 @@
               Tab
             </a>
           </article>
-
+          </div>
+        </div>
+        <div class="year">
+          <p class="year-number">2025</p>
+          <div class="year-rows">
           <article class="record-row">
-            <span class="ledger-period">2025</span>
             <div class="record-event">
               <h3>UNDP-DUDS IV 2025</h3>
               <p class="record-org">NSUDC · Team NSU AZR</p>
@@ -385,9 +413,7 @@
               Tab
             </a>
           </article>
-
           <article class="record-row">
-            <span class="ledger-period">2025</span>
             <div class="record-event">
               <h3>AUSTDC IV 2025</h3>
               <p class="record-org">NSUDC · Team Nsu TAZ</p>
@@ -399,9 +425,7 @@
               Results
             </a>
           </article>
-
           <article class="record-row">
-            <span class="ledger-period">2025</span>
             <div class="record-event">
               <h3>FDF Nationals 2025 (Open)</h3>
               <p class="record-org">Open Division · Team BNB</p>
@@ -413,9 +437,7 @@
               Record
             </a>
           </article>
-
           <article class="record-row">
-            <span class="ledger-period">2025</span>
             <div class="record-event">
               <h3>22nd BDC Pre-Worlds &amp; Dialogue</h3>
               <p class="record-org">Judge · NSU</p>
@@ -427,9 +449,12 @@
               Panel
             </a>
           </article>
-
+          </div>
+        </div>
+        <div class="year">
+          <p class="year-number">2024</p>
+          <div class="year-rows">
           <article class="record-row">
-            <span class="ledger-period">2024</span>
             <div class="record-event">
               <h3>GSCDC IV &amp; HGDC Nationals</h3>
               <p class="record-org">NSU · Team NSU 1</p>
@@ -441,50 +466,59 @@
               Ballot
             </a>
           </article>
-
+          </div>
+        </div>
+        <div class="year">
+          <p class="year-number">2022</p>
+          <div class="year-rows">
           <article class="record-row">
-            <span class="ledger-period">Oct 2022</span>
             <div class="record-event">
               <h3>BUTEXDC National Debate Fest</h3>
-              <p class="record-org">Reported by Textile Today</p>
+              <p class="record-org">October 2022 · Reported by Textile Today</p>
             </div>
             <p class="record-detail">
-              I was joint Best Speaker at college level with Zulqar Nayeen. 32 teams took part in the school and college segment.
+              I was <b class="ringed">joint Best Speaker<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b> at college level with Zulqar Nayeen. 32 teams took part in the school and college segment.
             </p>
             <a href="https://www.textiletoday.com.bd/curtain-falls-auko-tex-presents-butexdc-national-debate-fest-2022" class="record-source" target="_blank" rel="noopener noreferrer">
               Article
             </a>
           </article>
+          </div>
         </div>
-
         <p class="record-note">I also debated at EWUDC Open 2025 and in charity debates, including the Save Labonno fundraiser. The links go to the tournament tabs and the news report.</p>
       </div>
     </section>
 
-    <section class="section" id="focus">
+    <section class="section sheets-section" id="focus">
       <div class="container">
         <h2 class="section-title">What I’m learning</h2>
-        <div class="pillars">
-          <article class="pillar">
-            <div class="pillar-figure" data-hairline="loupe" data-label="A magnifying loupe over a ruled sheet"></div>
+        <div class="sheets">
+          <article class="sheet">
+            <div>
             <h3>Audit and tax</h3>
             <p>ICAB standards, financial reporting and tax, which I’m studying for the CA exams and using in my articleship.</p>
+            </div>
+            <div class="pillar-figure" data-hairline="loupe" data-label="A magnifying loupe over a ruled sheet"></div>
           </article>
-          <article class="pillar">
-            <div class="pillar-figure" data-hairline="terminal" data-label="A terminal window with lines of history"></div>
+          <article class="sheet">
+            <div>
             <h3>Python and data</h3>
             <p>Python, data analysis and machine learning, mostly to cut repeated work like matching invoices.</p>
+            </div>
+            <div class="pillar-figure" data-hairline="terminal" data-label="A terminal window with lines of history"></div>
           </article>
-          <article class="pillar">
-            <div class="pillar-figure" data-hairline="relay" data-label="A hub passing a signal out along its branches"></div>
+          <article class="sheet">
+            <div>
             <h3>Writing and SEO</h3>
             <p>Explaining accounting in plain words, and learning how people search for it.</p>
+            </div>
+            <div class="pillar-figure" data-hairline="relay" data-label="A hub passing a signal out along its branches"></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="writing">
+    <section class="section band band-yellow" id="writing">
       <div class="container">
         <h2 class="section-title">Latest articles</h2>
         <!-- latest:start -->
@@ -554,9 +588,10 @@
   </main>
 
   <script type="module" src="/astryx/site.js?v=1"></script>
-  <script src="motion.js?v=6" defer></script>
-  <script src="script.js?v=6" defer></script>
-  <script src="checker.js?v=6" defer></script>
-  <script src="hairline.js?v=6" defer></script>
+  <script src="motion.js?v=7" defer></script>
+  <script src="scene.js?v=7" defer></script>
+  <script src="script.js?v=7" defer></script>
+  <script src="checker.js?v=7" defer></script>
+  <script src="hairline.js?v=7" defer></script>
 </body>
 </html>

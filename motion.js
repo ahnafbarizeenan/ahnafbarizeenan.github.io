@@ -29,23 +29,6 @@
     return s;
   }
 
-  /* Shrinking headline: scales down with scroll while the header takes the name */
-  const title = document.querySelector('.hero-title');
-  const header = document.querySelector('.site-header');
-  if (title && header) {
-    let waiting = false;
-    const shrink = function () {
-      waiting = false;
-      const p = Math.min(1, Math.max(0, window.scrollY / (title.offsetTop + title.offsetHeight - header.offsetHeight)));
-      title.style.setProperty('--shrink', (1 - p * 0.55).toFixed(3));
-      header.classList.toggle('has-name', p >= 1);
-    };
-    window.addEventListener('scroll', function () {
-      if (!waiting) { waiting = true; requestAnimationFrame(shrink); }
-    }, { passive: true });
-    shrink();
-  }
-
   /* Tab glide: one underline slides between the menu links */
   const menu = document.querySelector('.nav-links');
   if (menu) {
