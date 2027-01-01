@@ -1,4 +1,4 @@
-"""Builds /blog/, /blog/questions.html, /blog/feed.xml and sitemap.xml from _blog/posts/YYYY-MM-DD-slug.md.
+"""Builds /blog/, /blog/questions.html, /blog/feed.xml, sitemap.xml and the latest articles on the home page from _blog/posts/YYYY-MM-DD-slug.md.
 Run from anywhere: python3 _blog/build.py   (needs: pip install markdown)
 Each post: front matter with `description`, then `# Title`, then an *intro line*, then the article.
 Every `## heading` that ends in ? is also listed on the questions page with the answer under it."""
@@ -54,7 +54,7 @@ def page(title, desc, url, main, extra=""):
       document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     }})();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/blog/blog.css?v=6">
 </head>
 <body>
@@ -165,6 +165,13 @@ body = "\n".join(f'<section class="qa-group"><h2>{t}</h2>\n' + "\n".join(qs) + "
 rss = "".join(f'<item><title>{e(p["title"])}</title><link>{p["url"]}</link><guid>{p["url"]}</guid><description>{e(p["desc"])}</description>'
               f'<pubDate>{email.utils.format_datetime(datetime.datetime.combine(p["date"], datetime.time(3), datetime.timezone.utc))}</pubDate></item>\n' for p in posts[:20])
 (out / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Ahnaf Bari Zeenan</title><link>{SITE}/blog/</link><description>{e(desc)}</description>\n{rss}</channel></rss>\n', encoding="utf-8")
+
+# Newest three articles on the home page, between the latest:start and latest:end comments
+home = root / "index.html"
+latest = "".join(f'          <li><a href="/blog/{p["slug"]}.html"><time datetime="{p["date"]}">{nice(p["date"])}</time><span><strong>{e(p["title"])}</strong>{e(p["desc"])}</span></a></li>\n' for p in posts[:3])
+text, n = re.subn(r"(<!-- latest:start -->\n).*?( *<!-- latest:end -->)", lambda m: f'{m[1]}        <ul class="latest-list">\n{latest}        </ul>\n{m[2]}', home.read_text(encoding="utf-8"), flags=re.S)
+assert n == 1, "latest articles markers missing from index.html"
+home.write_text(text, encoding="utf-8")
 
 last = str(posts[0]["date"])
 urls = [(f"{SITE}/", last), (f"{SITE}/blog/", last), (f"{SITE}/blog/questions.html", last)] + [(p["url"], str(p["date"])) for p in posts]

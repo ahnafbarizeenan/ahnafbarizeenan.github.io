@@ -132,8 +132,8 @@
   </script>
 
   <link rel="alternate" type="application/rss+xml" title="Ahnaf Bari Zeenan's blog" href="/blog/feed.xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="motion.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="motion.css?v=6">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -145,9 +145,9 @@
       <div class="header-right">
         <nav aria-label="Primary navigation">
           <ul class="nav-links">
+            <li><a href="#work" class="nav-link">Work</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
             <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#work" class="nav-link">Work</a></li>
             <li><a href="#debate" class="nav-link">Debate</a></li>
             <li><a href="#focus" class="nav-link">Learning</a></li>
             <li><a href="#connect" class="nav-link">Connect</a></li>
@@ -177,9 +177,9 @@
         <div class="hero-content">
           <img class="hero-photo" src="images/ahnaf-bari-zeenan.jpg" alt="Ahnaf Bari Zeenan, smiling, in a navy blazer and white shirt" width="800" height="800" fetchpriority="high">
           <h1 class="hero-title">Ahnaf Bari Zeenan</h1>
-          <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh. I also write small Python tools for audit work and coach debaters.</p>
+          <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh. I wrote a tool that finds invoices that may have been paid twice, and you can try it below.</p>
           <div class="hero-actions">
-            <a href="#work" id="cta-work" class="btn-primary">See my work</a>
+            <a href="#work" id="cta-work" class="btn-primary">Try the invoice checker</a>
             <a href="#debate" id="cta-debate" class="link-quiet">Debate results</a>
           </div>
         </div>
@@ -206,52 +206,49 @@
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container">
-        <h2 class="section-title">About me</h2>
-        <div class="about-copy">
-          <p>I’m training in audit, assurance and taxation at Ali Chowdhury &amp; Co as part of the Chartered Accountancy (CA) course at the Institute of Chartered Accountants of Bangladesh (ICAB).</p>
-          <p>I’m learning Python and data analysis alongside it. So far I’ve used them for two small tools: one looks for invoices that may have been paid twice, and the other keeps track of daily expenses. I’d like to work where audit and AI meet.</p>
-          <p>I’ve debated for North South University, and I coach debaters and teach public speaking. I also write about accounting, and I’m learning SEO and content strategy as I go.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <div class="ledger">
-          <article class="ledger-row">
-            <span class="ledger-period">Since July 2026</span>
-            <div class="ledger-role">
-              <h3>Article student</h3>
-              <p class="ledger-org">Ali Chowdhury &amp; Co</p>
-            </div>
-            <p class="ledger-desc">I’m training in audit, assurance and taxation for the ICAB Chartered Accountancy qualification.</p>
-          </article>
-          <article class="ledger-row">
-            <span class="ledger-period">2024–2025</span>
-            <div class="ledger-role">
-              <h3>Debater and judge</h3>
-              <p class="ledger-org">North South University (NSUDC)</p>
-            </div>
-            <p class="ledger-desc">I spoke and judged at national tournaments between universities. In April 2025 I also worked on a marketing strategy study of 10 Minute School.</p>
-          </article>
-          <article class="ledger-row">
-            <span class="ledger-period">Coaching</span>
-            <div class="ledger-role">
-              <h3>Debate coach and teacher</h3>
-              <p class="ledger-org">Public speaking and debate</p>
-            </div>
-            <p class="ledger-desc">I teach speakers how to build an argument, back it with evidence and stay calm while they’re giving it.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="work">
       <div class="container">
         <h2 class="section-title">Work</h2>
+        <div class="checker" id="invoice-checker">
+          <div class="checker-head">
+            <div>
+              <h3 class="work-title">Duplicate Invoice Checker</h3>
+              <p class="work-desc">My Python tool finds invoices that may have been recorded or paid twice, even when the number was typed differently. Change a number, date or amount below and it checks the list again.</p>
+            </div>
+            <a href="https://github.com/ahnafbarizeenan/duplicate-invoice-checker" id="project-invoice-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          </div>
+          <div class="checker-body">
+            <table class="invoices">
+              <caption class="sr-only">Sample invoices you can edit</caption>
+              <thead><tr><th scope="col">Line</th><th scope="col">Vendor</th><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="line-no">1</td><th scope="row">Sample Paper Ltd</th><td class="is-match" data-key="invoice_no"><input type="text" value="INV-001" size="8" aria-label="Invoice number, line 1" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-01-05" size="10" aria-label="Date, line 1" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="amount"><input type="text" value="12500.00" size="9" aria-label="Amount, line 1" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">2</td><th scope="row">Sample Paper Ltd</th><td class="is-match" data-key="invoice_no"><input type="text" value="inv 001" size="8" aria-label="Invoice number, line 2" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-01-19" size="10" aria-label="Date, line 2" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="amount"><input type="text" value="12500.00" size="9" aria-label="Amount, line 2" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">3</td><th scope="row">Example Transport</th><td data-key="invoice_no"><input type="text" value="T-210" size="8" aria-label="Invoice number, line 3" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="date"><input type="text" value="2026-01-08" size="10" aria-label="Date, line 3" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="amount"><input type="text" value="4300.00" size="9" aria-label="Amount, line 3" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">4</td><th scope="row">Example Transport</th><td data-key="invoice_no"><input type="text" value="T-214" size="8" aria-label="Invoice number, line 4" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="date"><input type="text" value="2026-01-11" size="10" aria-label="Date, line 4" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td class="is-match" data-key="amount"><input type="text" value="4300.00" size="9" aria-label="Amount, line 4" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">5</td><th scope="row">Demo Office Supplies</th><td class="is-match" data-key="invoice_no"><input type="text" value="D-77" size="8" aria-label="Invoice number, line 5" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-02-02" size="10" aria-label="Date, line 5" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td data-key="amount"><input type="text" value="980.50" size="9" aria-label="Amount, line 5" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">6</td><th scope="row">Demo Office Supplies</th><td class="is-match" data-key="invoice_no"><input type="text" value="D-77" size="8" aria-label="Invoice number, line 6" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-02-03" size="10" aria-label="Date, line 6" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td data-key="amount"><input type="text" value="890.50" size="9" aria-label="Amount, line 6" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">7</td><th scope="row">Test Catering</th><td data-key="invoice_no"><input type="text" value="C-15" size="8" aria-label="Invoice number, line 7" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-01-10" size="10" aria-label="Date, line 7" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td data-key="amount"><input type="text" value="6000.00" size="9" aria-label="Amount, line 7" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+                <tr><td class="line-no">8</td><th scope="row">Test Catering</th><td data-key="invoice_no"><input type="text" value="C-31" size="8" aria-label="Invoice number, line 8" spellcheck="false" autocomplete="off"></td><td data-key="date"><input type="text" value="2026-03-10" size="10" aria-label="Date, line 8" inputmode="numeric" spellcheck="false" autocomplete="off"></td><td data-key="amount"><input type="text" value="6000.00" size="9" aria-label="Amount, line 8" inputmode="decimal" spellcheck="false" autocomplete="off"></td></tr>
+              </tbody>
+            </table>
+            <div class="found">
+              <p class="found-count" id="found-count" role="status">8 invoices checked, 3 possible duplicates found.</p>
+              <ul class="found-list" id="found-list">
+              <li><strong>Sample Paper Ltd</strong><span>Same invoice number and amount</span><span class="found-lines">Lines 1 and 2</span></li>
+              <li><strong>Example Transport</strong><span>Same amount within 7 days</span><span class="found-lines">Lines 3 and 4</span></li>
+              <li><strong>Demo Office Supplies</strong><span>Same invoice number, different amount</span><span class="found-lines">Lines 5 and 6</span></li>
+              </ul>
+              <div class="found-controls">
+                <label for="found-days">Flag equal amounts up to <output id="found-days-out" for="found-days">7 days</output> apart</label>
+                <input type="range" id="found-days" min="0" max="90" value="7">
+                <button type="button" class="link-quiet" id="found-reset">Reset the list</button>
+              </div>
+            </div>
+          </div>
+          <p class="checker-note">The vendors and invoices are made up. This is a JavaScript copy of the Python rules, and nothing you type leaves your browser. Two matching invoices can both be real, so you still check the documents.</p>
+        </div>
+
         <div class="work-feature">
           <div>
             <h3 class="work-title">Python Expense Tracker</h3>
@@ -304,18 +301,53 @@
           <article class="ledger-row work-row">
             <span class="ledger-period">2026</span>
             <div>
-              <h3>Duplicate Invoice Checker</h3>
-              <p>Finds invoices that may have been recorded or paid twice, even when the number was typed differently, like INV-001 and inv 001. You still check the documents before calling one a duplicate.</p>
-            </div>
-            <a href="https://github.com/ahnafbarizeenan/duplicate-invoice-checker" id="project-invoice-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="ledger-row work-row">
-            <span class="ledger-period">2026</span>
-            <div>
               <h3>This website</h3>
               <p>HTML, CSS and JavaScript with a few Astryx components, hosted on GitHub Pages.</p>
             </div>
             <a href="https://github.com/ahnafbarizeenan/ahnafbarizeenan.github.io" id="project-site-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <div class="about-copy">
+          <p>I’m training in audit, assurance and taxation at Ali Chowdhury &amp; Co as part of the Chartered Accountancy (CA) course at the Institute of Chartered Accountants of Bangladesh (ICAB).</p>
+          <p>I’m learning Python and data analysis alongside it. So far I’ve used them for two small tools: one looks for invoices that may have been paid twice, and the other keeps track of daily expenses. I’d like to work where audit and AI meet.</p>
+          <p>I’ve debated for North South University, and I coach debaters and teach public speaking. I also write about accounting, and I’m learning SEO and content strategy as I go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="ledger">
+          <article class="ledger-row">
+            <span class="ledger-period">Since July 2026</span>
+            <div class="ledger-role">
+              <h3>Article student</h3>
+              <p class="ledger-org">Ali Chowdhury &amp; Co</p>
+            </div>
+            <p class="ledger-desc">I’m training in audit, assurance and taxation for the ICAB Chartered Accountancy qualification.</p>
+          </article>
+          <article class="ledger-row">
+            <span class="ledger-period">2024–2025</span>
+            <div class="ledger-role">
+              <h3>Debater and judge</h3>
+              <p class="ledger-org">North South University (NSUDC)</p>
+            </div>
+            <p class="ledger-desc">I spoke and judged at national tournaments between universities. In April 2025 I also worked on a marketing strategy study of 10 Minute School.</p>
+          </article>
+          <article class="ledger-row">
+            <span class="ledger-period">Coaching</span>
+            <div class="ledger-role">
+              <h3>Debate coach and teacher</h3>
+              <p class="ledger-org">Public speaking and debate</p>
+            </div>
+            <p class="ledger-desc">I teach speakers how to build an argument, back it with evidence and stay calm while they’re giving it.</p>
           </article>
         </div>
       </div>
@@ -452,6 +484,19 @@
       </div>
     </section>
 
+    <section class="section" id="writing">
+      <div class="container">
+        <h2 class="section-title">Latest articles</h2>
+        <!-- latest:start -->
+        <ul class="latest-list">
+          <li><a href="/blog/excel-formulas-for-accountants.html"><time datetime="2027-01-01">1 January 2027</time><span><strong>Excel Formulas for Accountants: 8 to Learn First, With Audit Examples</strong>Eight Excel formulas for accounting students, with audit examples for monthly totals, matching, duplicate invoices and cut-off dates.</span></a></li>
+          <li><a href="/blog/how-to-become-a-ca-in-bangladesh.html"><time datetime="2027-01-01">1 January 2027</time><span><strong>How to Become a Chartered Accountant (CA) in Bangladesh: ICAB Entry Rules, Fees and Exams</strong>How to become a CA in Bangladesh through ICAB: who can apply, how long articleship takes, the 17 exam papers, fees and student allowances.</span></a></li>
+        </ul>
+        <!-- latest:end -->
+        <p class="writing-more"><a href="/blog/" class="inline-arrow-link">All articles</a> <a href="/blog/questions.html" class="inline-arrow-link">Questions I’ve answered</a></p>
+      </div>
+    </section>
+
     <section class="section" id="connect">
       <div class="container">
         <div class="connect-grid">
@@ -509,8 +554,9 @@
   </main>
 
   <script type="module" src="/astryx/site.js?v=1"></script>
-  <script src="motion.js?v=5" defer></script>
-  <script src="script.js?v=5" defer></script>
-  <script src="hairline.js?v=5" defer></script>
+  <script src="motion.js?v=6" defer></script>
+  <script src="script.js?v=6" defer></script>
+  <script src="checker.js?v=6" defer></script>
+  <script src="hairline.js?v=6" defer></script>
 </body>
 </html>
