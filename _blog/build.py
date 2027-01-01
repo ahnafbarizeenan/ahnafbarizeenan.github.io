@@ -40,8 +40,8 @@ def page(title, desc, url, main, extra=""):
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/images/editorial-still-life.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="{SITE}/images/ahnaf-bari-zeenan.jpg">
+  <meta name="twitter:card" content="summary">
 {extra}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -51,8 +51,8 @@ def page(title, desc, url, main, extra=""):
       document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     }})();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=3">
-  <link rel="stylesheet" href="/blog/blog.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/blog/blog.css?v=4">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -75,7 +75,7 @@ def page(title, desc, url, main, extra=""):
 out = root / "blog"
 for p in posts:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-          "datePublished": str(p["date"]), "mainEntityOfPage": p["url"], "image": f"{SITE}/images/editorial-still-life.jpg",
+          "datePublished": str(p["date"]), "mainEntityOfPage": p["url"], "image": f"{SITE}/images/ahnaf-bari-zeenan.jpg",
           "author": {"@type": "Person", "name": "Ahnaf Bari Zeenan", "url": f"{SITE}/"}}
     extra = (f'  <meta property="og:type" content="article">\n  <meta property="article:published_time" content="{p["date"]}">\n'
              f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n')

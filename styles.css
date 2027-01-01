@@ -459,6 +459,14 @@ button {
   align-items: center;
 }
 
+.hero-photo {
+  width: 10rem;
+  height: 10rem;
+  margin-bottom: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
 .hero-title {
   font-size: var(--text-display);
   font-weight: 600;
