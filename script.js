@@ -48,27 +48,7 @@
     });
   }
 
-  /* 3. Live Bangladesh Time (Asia/Dhaka) */
-  const clockEl = document.getElementById('dhaka-clock');
-  function updateClock() {
-    if (!clockEl) return;
-    try {
-      const now = new Date();
-      const fmt = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Dhaka',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      clockEl.textContent = fmt.format(now) + ' BST';
-    } catch (e) {
-      clockEl.textContent = 'BST (UTC+6)';
-    }
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
-
-  /* 4. Scroll Progress Hairline & Active Section Nav */
+  /* 3. Scroll Progress Hairline & Active Section Nav */
   const progressBar = document.getElementById('scroll-progress');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const sections = navLinks
@@ -105,26 +85,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 5. Scroll Reveal (IntersectionObserver) */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    reveals.forEach(function (el) { observer.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* 6. Interactive Python Expense Tracker CLI Preview */
+  /* 4. Interactive Python Expense Tracker CLI Preview */
   const termOut = document.getElementById('terminal-output');
   const termForm = document.getElementById('terminal-form');
   const termInput = document.getElementById('terminal-input');

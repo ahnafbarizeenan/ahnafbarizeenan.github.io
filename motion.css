@@ -1,10 +1,5 @@
-/* Motion layer: original effects, no libraries. Paired with motion.js.
-   Everything is switched off for visitors who prefer reduced motion. */
+/* Small bits of feedback, paired with motion.js and script.js. */
 
-/* Without JavaScript nothing should stay hidden */
-html:not(.js) .reveal { opacity: 1; transform: none; }
-
-/* Debate rows: fixed last column so every row lines up */
 @media (min-width: 961px) {
   .record-row { grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.25fr) 5rem; }
   .record-source { justify-self: end; }
@@ -14,56 +9,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .record-source, .back-top { position: relative; }
 .record-source::before, .back-top::before { content: ""; position: absolute; inset: -0.5rem; }
 
-/* Ledger-line backdrop behind the hero */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Headline words rise out of a mask */
-  .rise { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.16em; margin: 0 -0.08em -0.16em; }
-  .rise > * { display: inline-block; }
-  .hero-title .rise > * { animation: rise 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms); }
-  .js .connect-heading .rise > * { transform: translateY(115%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
-  .js .is-visible .connect-heading .rise > * { transform: none; }
-
-  /* Hero copy follows, picture unveils */
-  .hero-lead, .hero-actions, .hero-meta { animation: lift 0.8s var(--ease) both 0.35s; }
-  .hero-actions { animation-delay: 0.45s; }
-  .hero-meta { animation-delay: 0.55s; }
-  .hero-frame { animation: unveil 1.2s var(--ease) backwards 0.15s; }
-
-  /* The statement inks in word by word as it is scrolled */
-  .ink-word { opacity: var(--ink-in, 1); transition: opacity 0.25s linear; }
-
-  /* Section rules draw themselves */
-  .js .section-header { position: relative; }
-  .js .section-header::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1rem; height: 1px;
-    background: linear-gradient(90deg, var(--accent), var(--brass) 35%, transparent);
-    transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) 0.15s;
-  }
-  .js .section-header.is-visible::after { transform: scaleX(1); }
-
-  /* Rows and columns arrive one after another */
-  .stagger.reveal { transition: opacity 0.7s var(--ease) var(--delay, 0ms), transform 0.7s var(--ease) var(--delay, 0ms), background-color 0.25s var(--ease); }
-}
-
-@keyframes rise { from { transform: translateY(115%); } }
-@keyframes lift { from { opacity: 0; transform: translateY(18px); } }
-@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 24px); } to { clip-path: inset(0 0 0 0 round 24px); } }
-
-/* Pointer effects, only where there is a real mouse */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ledger-row:hover, .record-row:hover {
-    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 75%), var(--glass-raised);
-  }
-  .btn-primary.is-magnetic { transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.18s ease-out; }
-  .btn-primary.is-magnetic, .btn-primary.is-magnetic:hover { transform: translate(var(--tx, 0), var(--ty, 0)); }
-  .hero-visual { perspective: 900px; }
-  .hero-frame { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
-}
-
-/* ---- Growing card ---- */
+/* Tracker demo grows to the full row */
 .terminal-grow {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2rem; padding: 0 0.5rem;
   color: var(--term-green); border-radius: var(--radius-sm);
@@ -74,82 +20,33 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .work-feature.is-grown { grid-template-columns: minmax(0, 1fr); }
 .is-grown .terminal-output { min-height: 20rem; max-height: 26rem; }
 .terminal { view-transition-name: tracker; }
-::view-transition-group(tracker) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-group(tracker) { animation-duration: 0.4s; }
 
-/* ---- Shrinking headline ---- */
+/* The header shows the full name once the headline has scrolled away */
 .brand { display: inline-grid; align-items: baseline; }
 .brand > * { grid-area: 1 / 1; white-space: nowrap; }
 .brand-name { opacity: 0; }
 .has-name .brand-mark { opacity: 0; }
 .has-name .brand-name { opacity: 1; }
 
-/* ---- Button to tick ---- */
+/* Run button turns into a tick */
 .terminal-run { position: relative; min-width: 3rem; min-height: 2.5rem; }
 .run-tick { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; opacity: 0; }
-.run-tick path { stroke-dasharray: 16; stroke-dashoffset: 16; }
 .is-done .run-label { opacity: 0; }
 .is-done .run-tick { opacity: 1; }
-.is-done .run-tick path { stroke-dashoffset: 0; }
-.terminal-run.is-done { background: var(--term-green); color: var(--term-bg); }
+.terminal-run.is-done { background: var(--term-green); color: hsl(215, 26%, 12%); }
 
-/* ---- Tab glide ---- */
+/* One underline glides between menu links */
 .has-glide { position: relative; }
 .has-glide .nav-link::after { display: none; }
-.nav-glide { position: absolute; left: 0; bottom: -2px; width: 100px; height: 1.5px; background: var(--accent); transform-origin: left; opacity: 0; pointer-events: none; }
+.nav-glide { position: absolute; left: 0; bottom: -2px; width: 100px; height: 2px; background: var(--accent); transform-origin: left; opacity: 0; pointer-events: none; }
 @media (max-width: 960px) { .nav-glide { display: none; } }
-
-@media print { .reveal { opacity: 1 !important; transform: none !important; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-title { transform: scale(var(--shrink, 1)); transform-origin: left bottom; }
-  .brand > * { transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); }
-  .brand-name, .has-name .brand-mark { transform: translateY(0.5rem); }
-  .has-name .brand-name { transform: none; }
-
-  .terminal-run { transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-radius 0.3s var(--ease); }
-  .terminal-run.is-done { border-radius: 999px; }
-  .run-label, .run-tick { transition: opacity 0.2s var(--ease); }
-  .is-done .run-tick path { transition: stroke-dashoffset 0.35s var(--ease) 0.12s; }
-
-  /* ---- Soft shake ---- */
+  .brand > * { transition: opacity 0.3s var(--ease); }
   .terminal-form.is-shaking { animation: soft-shake 0.45s ease-in-out; }
-
   .nav-glide { transition: transform 0.45s var(--ease), opacity 0.25s var(--ease); }
-
-  /* ---- Grey shapes: placeholders that dissolve into the content ---- */
-  .js .record-row.stagger { opacity: 1; transform: none; }
-  .js .record-row.stagger > :not(.record-source) { position: relative; }
-  .js .record-row.stagger > .record-source { opacity: 0; transition: opacity 0.5s var(--ease) 0.45s; }
-  .js .record-row.stagger.is-visible > .record-source { opacity: 1; }
-  .js .record-row.stagger > :not(.record-source)::after,
-  .js .pillar-figure:empty::after,
-  .hero-frame.is-loading::after {
-    content: ""; position: absolute; inset: 0; border-radius: var(--radius-sm);
-    background: linear-gradient(100deg, var(--rule) 35%, var(--surface-tint) 50%, var(--rule) 65%) 100% 0 / 300% 100% var(--rule);
-    animation: shimmer 1.4s linear infinite; pointer-events: none;
-  }
-  .js .record-row.stagger > .ledger-period { color: transparent; transition: color 0.3s var(--ease) 0.35s; }
-  .js .record-row.stagger.is-visible > .ledger-period { color: var(--muted); }
-  .js .record-row.stagger > .record-event > *,
-  .js .record-row.stagger > .record-detail { transition: color 0.3s var(--ease) 0.35s; }
-  .js .record-row.stagger:not(.is-visible) > .record-event > *,
-  .js .record-row.stagger:not(.is-visible) > .record-detail { color: transparent; }
-  .js .record-row.stagger.is-visible > :not(.record-source)::after { opacity: 0; transition: opacity 0.5s var(--ease) 0.35s; animation-iteration-count: 1; }
-
-  /* ---- Curtain: opens once per visit ---- */
-  .curtain::before, .curtain::after {
-    content: ""; position: fixed; z-index: 1000; top: 0; bottom: 0; width: 50.5%; pointer-events: none;
-    background: linear-gradient(90deg, hsl(163, 52%, 15%), hsl(163, 48%, 21%) 50%, hsl(163, 52%, 15%)) 0 0 / 4.5rem 100%;
-    animation: 0.95s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
-  }
-  .curtain::before { left: 0; animation-name: curtain-left; }
-  .curtain::after { right: 0; animation-name: curtain-right; }
-  .curtain .hero-title .rise > * { animation-delay: calc(var(--i, 0) * 110ms + 0.6s); }
-  .curtain .hero-lead, .curtain .hero-actions, .curtain .hero-meta { animation-delay: 1s; }
-  .curtain .hero-frame { animation-delay: 0.7s; }
 }
 
 @keyframes soft-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
-@keyframes shimmer { to { background-position: 0 0; } }
-@keyframes curtain-left { to { transform: translateX(-101%); visibility: hidden; } }
-@keyframes curtain-right { to { transform: translateX(101%); visibility: hidden; } }

@@ -1,25 +1,23 @@
 /* ==========================================================================
-   Ahnaf Bari Zeenan — Editorial Design System
-   Warm archival paper, deep treasury emerald, brushed brass accents.
+   Ahnaf Bari Zeenan, site styles
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Palette (Light — Archival Paper) */
-  --bg: hsl(40, 29%, 96%);
-  --bg-elevated: hsl(40, 33%, 99%);
-  --surface-tint: hsl(38, 22%, 93%);
+  /* Palette (light) */
+  --bg: hsl(145, 16%, 96%);
+  --bg-elevated: hsl(145, 20%, 99%);
+  --surface-tint: hsl(145, 12%, 92%);
   --ink: hsl(215, 24%, 12%);
   --ink-secondary: hsl(215, 14%, 28%);
   --muted: hsl(215, 11%, 39%);
-  --rule: hsl(36, 16%, 84%);
-  --rule-strong: hsl(36, 14%, 72%);
+  --rule: hsl(150, 10%, 84%);
+  --rule-strong: hsl(150, 8%, 70%);
 
   --accent: hsl(163, 52%, 25%);
   --accent-hover: hsl(163, 56%, 19%);
   --accent-soft: hsla(163, 52%, 25%, 0.08);
-  --brass: hsl(38, 45%, 52%);
   --on-accent: hsl(40, 33%, 98%);
 
   /* Terminal panel (always dark charcoal slate for crisp code legibility) */
@@ -33,9 +31,8 @@
 
   /* Elevation & surfaces */
   /* Glass, back to front: light pools, sheet, raised piece */
-  --pool-1: hsla(163, 45%, 55%, 0.2);
-  --pool-2: hsla(38, 60%, 62%, 0.22);
-  --pool-3: hsla(205, 45%, 62%, 0.16);
+  --pool-1: hsla(150, 30%, 62%, 0.24);
+  --pool-2: hsla(150, 20%, 74%, 0.2);
   --glass: hsla(40, 40%, 99%, 0.56);
   --glass-raised: hsla(0, 0%, 100%, 0.64);
   --glass-plate: hsla(40, 40%, 99%, 0.84);
@@ -48,8 +45,7 @@
   --shadow-term: 0 24px 50px -20px hsla(215, 32%, 8%, 0.35);
 
   /* Typography */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* The only four text sizes. Line heights sit on the 8px grid too. */
@@ -88,16 +84,14 @@
   --accent: hsl(160, 48%, 62%);
   --accent-hover: hsl(160, 52%, 72%);
   --accent-soft: hsla(160, 48%, 62%, 0.11);
-  --brass: hsl(39, 52%, 65%);
   --on-accent: hsl(216, 22%, 9%);
 
   --term-bg: hsla(216, 26%, 8%, 0.72);
   --term-bar: hsla(40, 20%, 93%, 0.04);
   --term-border: hsla(40, 20%, 93%, 0.1);
 
-  --pool-1: hsla(163, 60%, 36%, 0.28);
-  --pool-2: hsla(38, 50%, 42%, 0.16);
-  --pool-3: hsla(215, 55%, 45%, 0.24);
+  --pool-1: hsla(160, 40%, 30%, 0.28);
+  --pool-2: hsla(160, 24%, 34%, 0.2);
   --glass: hsla(216, 24%, 20%, 0.44);
   --glass-raised: hsla(40, 20%, 93%, 0.08);
   --glass-plate: hsla(216, 20%, 10%, 0.8);
@@ -109,9 +103,9 @@
   --shadow-term: 0 24px 50px -20px hsla(216, 40%, 2%, 0.7);
 }
 
-/* Ambient: the light palette, lit by strong coloured light behind clearer glass */
+/* Ambient: afternoon sun from the top right, green shade bottom left */
 [data-theme="ambient"] {
-  --bg: hsl(28, 60%, 95%);
+  --bg: hsl(44, 48%, 93%);
   --muted: hsl(215, 18%, 32%);
   --ink-secondary: hsl(215, 20%, 24%);
   --rule: hsla(215, 30%, 20%, 0.14);
@@ -119,9 +113,8 @@
   --accent: hsl(163, 62%, 20%);
   --accent-hover: hsl(163, 66%, 15%);
 
-  --pool-1: hsla(160, 62%, 62%, 0.62);
-  --pool-2: hsla(26, 95%, 70%, 0.62);
-  --pool-3: hsla(214, 85%, 74%, 0.6);
+  --pool-1: hsla(44, 96%, 66%, 0.72);
+  --pool-2: hsla(150, 34%, 58%, 0.5);
   --glass: hsla(0, 0%, 100%, 0.44);
   --glass-raised: hsla(0, 0%, 100%, 0.56);
 }
@@ -163,7 +156,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient light: soft colour pools that the glass blurs */
+/* Light source and shade, which the glass blurs */
 body::after {
   content: "";
   position: fixed;
@@ -171,20 +164,14 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(48% 56% at 12% 16%, var(--pool-1), transparent),
-    radial-gradient(44% 52% at 88% 32%, var(--pool-2), transparent),
-    radial-gradient(56% 48% at 48% 92%, var(--pool-3), transparent);
+    radial-gradient(64% 72% at 92% 8%, var(--pool-1), transparent),
+    radial-gradient(56% 64% at 8% 96%, var(--pool-2), transparent);
 }
 
 /* Glass sheets share one recipe */
 .site-header,
 .hero-meta,
-.hero-caption,
-.about-copy,
 .ledger,
-.record-stat,
-.work-secondary,
-.pillar,
 .social-list,
 .post-list,
 .post,
@@ -199,6 +186,7 @@ body::after {
 
 /* Long lists rest on a second sheet, which shows along the bottom edge */
 .ledger,
+.hero-meta,
 .social-list,
 .post-list {
   position: relative;
@@ -206,6 +194,7 @@ body::after {
 }
 
 .ledger::before,
+.hero-meta::before,
 .social-list::before,
 .post-list::before {
   content: "";
@@ -219,21 +208,6 @@ body::after {
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   background: var(--glass);
   pointer-events: none;
-}
-
-/* Subtle tactile paper grain overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-[data-theme="dark"] body::before {
-  opacity: 0.04;
 }
 
 img {
@@ -332,9 +306,8 @@ button {
 }
 
 .brand {
-  font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   display: inline-flex;
   align-items: baseline;
@@ -343,9 +316,7 @@ button {
 }
 
 .brand-dot {
-  color: var(--brass);
-  font-size: var(--text-title);
-  line-height: 1;
+  color: var(--accent);
 }
 
 .header-right {
@@ -473,12 +444,6 @@ button {
   border-bottom: none;
 }
 
-.mobile-nav .mobile-index {
-  font-family: var(--font-mono);
-  font-size: var(--text-body);
-  color: var(--muted);
-}
-
 /* ==========================================================================
    Hero Section
    ========================================================================== */
@@ -494,40 +459,20 @@ button {
   align-items: center;
 }
 
-.hero-eyebrow {
-  font-weight: 500;
-  color: var(--muted);
-  margin: 0 0 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.hero-eyebrow-sep {
-  color: var(--rule-strong);
-}
-
 .hero-title {
-  font-family: var(--font-serif);
   font-size: var(--text-display);
-  font-weight: 400;
+  font-weight: 600;
   line-height: var(--lh-display);
-  letter-spacing: -0.028em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
   margin: 0 0 1.5rem;
-  color: var(--ink);
-}
-
-.hero-title em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent);
 }
 
 .hero-lead {
-  font-size: var(--text-body);
+  font-size: var(--text-title);
+  line-height: var(--lh-title);
   color: var(--ink-secondary);
-  max-width: 34rem;
+  max-width: 36rem;
   margin: 0 0 2rem;
 }
 
@@ -536,7 +481,6 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 3rem;
 }
 
 .btn-primary {
@@ -558,14 +502,6 @@ button {
   box-shadow: 0 10px 22px -12px hsla(163, 52%, 18%, 0.55);
 }
 
-.btn-primary .arrow {
-  transition: transform 0.25s var(--ease);
-}
-
-.btn-primary:hover .arrow {
-  transform: translateX(3px);
-}
-
 .link-quiet {
   display: inline-flex;
   align-items: center;
@@ -583,13 +519,13 @@ button {
   color: var(--accent);
 }
 
-/* Compact metadata strip beneath hero actions */
+/* Facts card */
 .hero-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  padding: 1.5rem;
   margin: 0;
+}
+
+.hero-meta > div {
+  padding: 1.5rem;
 }
 
 .hero-meta dt {
@@ -603,131 +539,33 @@ button {
   color: var(--ink);
 }
 
-/* Editorial hero visual */
-.hero-visual {
-  margin: 0;
-  position: relative;
-}
-
-.hero-frame {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--surface-tint);
-  box-shadow: var(--shadow-art);
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--rule);
-}
-
-.hero-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.9s var(--ease), filter 0.35s var(--ease);
-}
-
-[data-theme="dark"] .hero-frame {
-  border-color: hsla(40, 20%, 92%, 0.12);
-}
-
-[data-theme="dark"] .hero-frame img {
-  filter: brightness(0.92) contrast(1.03);
-}
-
-.hero-frame:hover img {
-  transform: scale(1.025);
-}
-
-.hero-caption {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding: 1rem;
-  border-radius: var(--radius-md);
-  background: var(--glass-plate);
-  font-weight: 500;
-  color: var(--ink);
-}
-
 /* ==========================================================================
    Section Scaffolding
    ========================================================================== */
+
+.section-title {
+  font-size: var(--text-heading);
+  line-height: var(--lh-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 2rem;
+}
 
 .section {
   padding-block: var(--section-py);
 }
 
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-
-.section-label {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1rem;
-  font-family: var(--font-serif);
-  font-size: var(--text-heading);
-  line-height: var(--lh-heading);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0;
-}
-
-.section-num {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  letter-spacing: 0;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.section-note {
-  font-size: var(--text-body);
-  color: var(--muted);
-  margin: 0;
-}
-
 /* ==========================================================================
-   01 — About
+   About
    ========================================================================== */
 
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--gap-lg);
-  align-items: start;
-}
-
-.pull-statement {
-  font-family: var(--font-serif);
-  font-size: var(--text-heading);
-  font-weight: 400;
-  line-height: var(--lh-heading);
-  letter-spacing: -0.018em;
-  color: var(--ink);
-  margin: 0;
-}
-
-.pull-statement em {
-  font-style: italic;
-  color: var(--accent);
-}
-
 .about-copy {
-  padding: 2rem;
+  columns: 2;
+  column-gap: var(--gap-lg);
 }
 
 .about-copy p {
+  break-inside: avoid;
   margin: 0 0 1.5rem;
   color: var(--ink-secondary);
 }
@@ -737,7 +575,7 @@ button {
 }
 
 /* ==========================================================================
-   02 — Experience (Editorial Ledger Rows)
+   Ledger rows
    ========================================================================== */
 
 .ledger-row {
@@ -750,12 +588,30 @@ button {
   transition: background-color 0.25s var(--ease);
 }
 
+.work-row {
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+}
+
+.work-row h3 {
+  font-size: var(--text-title);
+  line-height: var(--lh-title);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.work-row p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
 .ledger-row:hover {
   background: var(--glass-raised);
 }
 
 /* Dividers stop short of the sheet edge */
 .ledger > * + *,
+.hero-meta > * + *,
 .social-list li + li,
 .post-list li + li {
   background-image: linear-gradient(var(--rule), var(--rule));
@@ -770,9 +626,8 @@ button {
 }
 
 .ledger-role h3 {
-  font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: var(--lh-title);
   margin: 0;
@@ -792,29 +647,8 @@ button {
   color: var(--ink-secondary);
 }
 
-/* Disciplines strip */
-.disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-top: 3rem;
-  font-size: var(--text-body);
-  color: var(--muted);
-}
-
-.disciplines-title {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.disciplines span.dot {
-  color: var(--brass);
-  user-select: none;
-}
-
 /* ==========================================================================
-   03 — Selected Work (Interactive Python CLI Showcase)
+   Work
    ========================================================================== */
 
 .work-feature {
@@ -822,18 +656,12 @@ button {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: var(--gap-lg);
   align-items: center;
-}
-
-.work-meta {
-  font-weight: 500;
-  color: var(--accent);
-  margin: 0 0 0.5rem;
+  margin-bottom: 4rem;
 }
 
 .work-title {
-  font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--lh-title);
   letter-spacing: -0.02em;
   margin: 0 0 1rem;
@@ -843,13 +671,6 @@ button {
 .work-desc {
   margin: 0 0 1.5rem;
   color: var(--ink-secondary);
-}
-
-.work-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
 }
 
 .inline-arrow-link {
@@ -867,14 +688,6 @@ button {
 
 .inline-arrow-link:hover {
   color: var(--accent);
-}
-
-.inline-arrow-link .arrow {
-  transition: transform 0.22s var(--ease);
-}
-
-.inline-arrow-link:hover .arrow {
-  transform: translate(2px, -2px);
 }
 
 /* Interactive Terminal Panel */
@@ -899,18 +712,6 @@ button {
   padding: 0.5rem 1rem;
   background: var(--term-bar);
   border-bottom: 1px solid var(--term-border);
-}
-
-.terminal-dots {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.terminal-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: hsla(40, 20%, 91%, 0.18);
 }
 
 .terminal-title {
@@ -1041,56 +842,19 @@ button {
   background: hsla(160, 48%, 62%, 0.12);
 }
 
-/* Secondary work row */
-.work-secondary {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) auto;
-  gap: 1rem 2rem;
-  align-items: baseline;
-  margin-top: 4rem;
-  padding: 2rem;
-}
-
-.work-secondary-title {
-  font-family: var(--font-serif);
-  font-size: var(--text-title);
-  font-weight: 500;
-  line-height: var(--lh-title);
-  margin: 0 0 0.5rem;
-  color: var(--ink);
-}
-
-.work-secondary-desc {
-  margin: 0;
-  font-size: var(--text-body);
-  color: var(--ink-secondary);
-}
-
 /* ==========================================================================
-   04 — Focus Pillars
+   Learning
    ========================================================================== */
 
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.pillar {
-  padding: 2rem;
-}
-
-.pillar-num {
-  font-weight: 500;
-  color: var(--muted);
-  display: block;
-  margin-bottom: 0.5rem;
+  gap: var(--gap-lg);
 }
 
 .pillar h3 {
-  font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: var(--lh-title);
   margin: 0 0 0.5rem;
@@ -1103,43 +867,8 @@ button {
 }
 
 /* ==========================================================================
-   04 — Debate, Recognition & Press Ledger
+   Debate results
    ========================================================================== */
-
-.record-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin: 0 0 1.5rem;
-}
-
-.record-stat {
-  padding: 1.5rem;
-}
-
-.record-stat dt {
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
-.record-stat dd {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-title);
-  font-weight: 500;
-  color: var(--ink);
-  line-height: var(--lh-title);
-}
-
-.record-stat dd span {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  font-weight: 400;
-  line-height: var(--lh-body);
-  color: var(--ink-secondary);
-  margin-top: 0.5rem;
-}
 
 .record-row {
   display: grid;
@@ -1156,9 +885,8 @@ button {
 }
 
 .record-event h3 {
-  font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.012em;
   line-height: var(--lh-title);
   margin: 0;
@@ -1202,12 +930,8 @@ button {
 }
 
 /* ==========================================================================
-   05 — Connect & Footer
+   Connect & Footer
    ========================================================================== */
-
-.connect {
-  padding-block: var(--section-py) 2rem;
-}
 
 .connect-grid {
   display: grid;
@@ -1215,21 +939,6 @@ button {
   gap: var(--gap-lg);
   align-items: center;
   padding-bottom: 6rem;
-}
-
-.connect-heading {
-  font-family: var(--font-serif);
-  font-size: var(--text-heading);
-  font-weight: 400;
-  line-height: var(--lh-heading);
-  letter-spacing: -0.026em;
-  margin: 0 0 1rem;
-  color: var(--ink);
-}
-
-.connect-heading em {
-  font-style: italic;
-  color: var(--accent);
 }
 
 .connect-lead {
@@ -1263,6 +972,10 @@ button {
   background-color: var(--glass-raised);
 }
 
+.connect-grid .section-title {
+  margin-bottom: 1rem;
+}
+
 .social-meta {
   display: inline-flex;
   align-items: center;
@@ -1270,15 +983,6 @@ button {
   font-size: var(--text-body);
   font-weight: 400;
   color: var(--muted);
-}
-
-.social-arrow {
-  transition: transform 0.25s var(--ease);
-}
-
-.social-link:hover .social-arrow {
-  transform: translate(3px, -2px);
-  color: var(--accent);
 }
 
 .footer-bottom {
@@ -1306,24 +1010,8 @@ button {
    Subtle Scroll Reveal
    ========================================================================== */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
@@ -1346,41 +1034,26 @@ button {
   }
 
   .hero { padding-block: 4rem; }
-  .section-header { margin-bottom: 2rem; }
+  .about-copy { columns: 1; }
+  .section-title { margin-bottom: 1.5rem; }
 
   .hero-grid,
-  .about-grid,
   .work-feature,
   .connect-grid,
   .ledger-row,
   .record-row,
-  .record-stats,
-  .work-secondary,
   .pillars {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-visual { max-width: 28rem; }
-  .ledger-row, .record-row, .work-secondary { gap: 0.5rem; }
+  .ledger-row, .record-row { gap: 0.5rem; }
   .ledger-row, .record-row { padding: 1.5rem 1rem; }
-  .record-stats, .pillars { gap: 1rem; }
-  .record-source, .work-secondary .inline-arrow-link { justify-self: start; }
-  .about-copy, .pillar, .work-secondary { padding: 1.5rem; }
+  .record-source, .work-row .inline-arrow-link { justify-self: start; }
 
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
-}
-
-@media (max-width: 720px) {
-  .hero-meta {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .section-header {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
+  .header-inner { gap: 0.5rem; padding-inline: 1rem; }
+  .header-right { gap: 0; }
 }
 
 /* Hairline figures in Focus Areas */
@@ -1395,6 +1068,3 @@ button {
   margin-bottom: 1.5rem;
 }
 
-.connect-num {
-  margin: 0 0 1rem;
-}
