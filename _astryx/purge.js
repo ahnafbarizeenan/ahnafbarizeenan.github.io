@@ -8,7 +8,8 @@ const before = readFileSync(file, 'utf8');
 const [{css}] = await new PurgeCSS().purge({
   content: ['../astryx/*.js'],
   css: [{raw: before}],
-  safelist: ['ax', 'html', ':root'],
+  // Astryx puts its own class names together at run time
+  safelist: {standard: ['ax', 'html', ':root', /^astryx-/, /search-cancel/]},
   defaultExtractor: text => text.match(/[\w-]+/g) || [],
 });
 writeFileSync(file, css);
