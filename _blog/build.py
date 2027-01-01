@@ -25,7 +25,7 @@ posts.sort(key=lambda p: p["date"], reverse=True)
 
 NAV = [("Work", "/#work"), ("About", "/#about"), ("Blog", "/blog/"), ("Connect", "/#connect")]
 
-CONTROLS = re.search(r'<div class="header-controls ax".*?</div>', (root / "index.html").read_text(encoding="utf-8"), re.S)[0]  # same buttons as the home page
+CONTROLS = re.search(r'<div class="header-controls".*?</div>', (root / "index.html").read_text(encoding="utf-8"), re.S)[0]  # same buttons as the home page
 
 def page(title, desc, url, main, extra=""):
     nav = "".join(f'<li><a href="{h}" class="nav-link{" is-active" if t == "Blog" else ""}">{t}</a></li>' for t, h in NAV)
@@ -54,15 +54,15 @@ def page(title, desc, url, main, extra=""):
       document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     }})();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=7">
+  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/blog/blog.css?v=8">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Ahnaf Bari Zeenan Home">Ahnaf Bari Zeenan</a>
-      <nav aria-label="Primary navigation"><ul class="nav-links blog-nav">{nav}</ul></nav>
+      <nav aria-label="Primary navigation"><ul class="nav-links blog-nav menu" id="nav-links" popover>{nav}</ul></nav>
       {CONTROLS}
     </div>
   </header>
@@ -72,7 +72,7 @@ def page(title, desc, url, main, extra=""):
   <footer class="container footer-bottom blog-footer">
     <span>© Ahnaf Bari Zeenan</span><span>Dhaka, Bangladesh</span><a href="/" class="back-top">Portfolio</a>
   </footer>
-  <script type="module" src="/astryx/site.js?v=1"></script>
+  <script src="/menus.js?v=8" defer></script>
 </body>
 </html>
 '''
@@ -125,7 +125,7 @@ body = "\n".join(f'<section class="qa-group"><h2>{t}</h2>\n' + "\n".join(qs) + "
     '''<article class="post">
 <h1>Questions about CA, audit and Excel</h1>
 <p>These are short answers from my articles. Each one links to the full version, with its sources. The articles were written with the assistance of AI.</p>
-<div class="qa-search ax" id="qa-search" hidden><label for="qa-input">Search the questions</label><input type="search" id="qa-input" placeholder="Try: CA fees" autocomplete="off"></div>
+<div class="qa-search" id="qa-search" hidden><label for="qa-input">Search the questions</label><input type="search" id="qa-input" placeholder="Try: CA fees" autocomplete="off"></div>
 <p id="qa-status" role="status"></p>
 ''' + body + '''
 </article>
@@ -135,13 +135,12 @@ body = "\n".join(f'<section class="qa-group"><h2>{t}</h2>\n' + "\n".join(qs) + "
   var groups = [].slice.call(document.querySelectorAll('.qa-group'));
   document.getElementById('qa-search').hidden = false;
   // First match the question and answer; if nothing fits, let the article title count too.
-  // Also called by the Astryx search box that replaces the plain one
-  window.filterQuestions = function (value) {
+  function filterQuestions(value) {
     var words = value.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\\s+/).filter(Boolean)
       .map(function (w) { return w.length > 3 ? w.replace(/s$/, '') : w; });
     var total = filter(words, false) || filter(words, true);
     status.textContent = !words.length ? '' : total ? total + (total === 1 ? ' answer' : ' answers') : 'I haven’t answered that one yet.';
-  };
+  }
   function filter(words, useTitle) {
     var total = 0;
     groups.forEach(function (g) {

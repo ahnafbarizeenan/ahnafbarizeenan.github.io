@@ -6,4 +6,4 @@ It's plain HTML, CSS and JavaScript on GitHub Pages. Blog posts are Markdown fil
 
 When you change a CSS or JavaScript file, raise the `?v=` number on its links so browsers load the new one.
 
-The header menus, debate table and question search use [Astryx](https://github.com/meta/astryx) components. Their source is in `_astryx/`, and the built files in `astryx/` are committed, so publishing needs no build. After a change there, run `npm ci && npm run build` in `_astryx/` and raise the `?v=` number on `site.js`.
+After changing the invoice checker's rules in `checker.js`, run `node --test _tests/checker.test.js`.

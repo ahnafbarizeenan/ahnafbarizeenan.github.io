@@ -132,7 +132,7 @@
   </script>
 
   <link rel="alternate" type="application/rss+xml" title="Ahnaf Bari Zeenan's blog" href="/blog/feed.xml">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -143,7 +143,7 @@
 
       <div class="header-right">
         <nav aria-label="Primary navigation">
-          <ul class="nav-links">
+          <ul class="nav-links menu" id="nav-links" popover>
             <li><a href="#work" class="nav-link">Work</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
             <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -154,13 +154,19 @@
           </ul>
         </nav>
 
-        <div class="header-controls ax" id="site-controls">
-          <button type="button" class="icon-btn" data-open="theme" aria-label="Change theme" aria-haspopup="menu">
+        <div class="header-controls">
+          <button type="button" class="icon-btn" popovertarget="theme-menu" aria-label="Change theme">
             <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="theme-icon-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16a6 6 0 0 1 12 0M12 3v3M4.5 8.5l1.8 1.5M19.5 8.5l-1.8 1.5"/></svg>
             <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="icon-btn menu-btn" data-open="menu" aria-label="Open menu" aria-haspopup="dialog">
+          <fieldset class="menu theme-menu" id="theme-menu" popover>
+            <legend class="sr-only">Theme</legend>
+            <label><input type="radio" name="theme" value="light">Light</label>
+            <label><input type="radio" name="theme" value="ambient">Ambient</label>
+            <label><input type="radio" name="theme" value="dark">Dark</label>
+          </fieldset>
+          <button type="button" class="icon-btn menu-btn" popovertarget="nav-links" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
           </button>
         </div>
@@ -193,18 +199,18 @@
           <p class="scene-line">My tool pairs them up and says why.</p>
         </div>
         <div class="slips" aria-hidden="true">
-          <div class="slip slip-a" data-pair="0"><strong>Sample Paper Ltd</strong><span>No. <b>INV-001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>5 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
-          <div class="slip slip-b" data-pair="0"><strong>Sample Paper Ltd</strong><span>No. <b>inv 001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>19 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
-          <div class="slip slip-a" data-pair="1"><strong>Example Transport</strong><span>No. <b>T-210</b></span><span>Date <b>8 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
-          <div class="slip slip-b" data-pair="1"><strong>Example Transport</strong><span>No. <b>T-214</b></span><span>Date <b>11 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
-          <div class="slip slip-a" data-pair="2"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>2 Feb 2026</b></span><span class="slip-total">Total <b>980.50</b></span></div>
-          <div class="slip slip-b" data-pair="2"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>3 Feb 2026</b></span><span class="slip-total">Total <b>890.50</b></span></div>
-          <div class="slip slip-a" data-pair="3"><strong>Test Catering</strong><span>No. <b>C-15</b></span><span>Date <b>10 Jan 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
-          <div class="slip slip-b" data-pair="3"><strong>Test Catering</strong><span>No. <b>C-31</b></span><span>Date <b>10 Mar 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
-          <p class="why" data-pair="0">Same number and amount</p>
-          <p class="why" data-pair="1">Same amount, three days apart</p>
-          <p class="why" data-pair="2">Same number, different amount</p>
-          <p class="why" data-pair="3">Two months apart, so not flagged</p>
+          <div class="slip slip-a"><strong>Sample Paper Ltd</strong><span>No. <b>INV-001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>5 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-b"><strong>Sample Paper Ltd</strong><span>No. <b>inv 001<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>19 Jan 2026</b></span><span class="slip-total">Total <b>12,500.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-a"><strong>Example Transport</strong><span>No. <b>T-210</b></span><span>Date <b>8 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-b"><strong>Example Transport</strong><span>No. <b>T-214</b></span><span>Date <b>11 Jan 2026<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span class="slip-total">Total <b>4,300.00<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span></div>
+          <div class="slip slip-a"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>2 Feb 2026</b></span><span class="slip-total">Total <b>980.50</b></span></div>
+          <div class="slip slip-b"><strong>Demo Office Supplies</strong><span>No. <b>D-77<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b></span><span>Date <b>3 Feb 2026</b></span><span class="slip-total">Total <b>890.50</b></span></div>
+          <div class="slip slip-a"><strong>Test Catering</strong><span>No. <b>C-15</b></span><span>Date <b>10 Jan 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
+          <div class="slip slip-b"><strong>Test Catering</strong><span>No. <b>C-31</b></span><span>Date <b>10 Mar 2026</b></span><span class="slip-total">Total <b>6,000.00</b></span></div>
+          <p class="why">Same number and amount</p>
+          <p class="why">Same amount, three days apart</p>
+          <p class="why">Same number, different amount</p>
+          <p class="why">Two months apart, so not flagged</p>
         </div>
       </div>
     </section>
@@ -305,7 +311,7 @@
             <span class="ledger-period">2026</span>
             <div>
               <h3>This website</h3>
-              <p>HTML, CSS and JavaScript with a few Astryx components, hosted on GitHub Pages.</p>
+              <p>Plain HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
             </div>
             <a href="https://github.com/ahnafbarizeenan/ahnafbarizeenan.github.io" id="project-site-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
@@ -587,11 +593,11 @@
     </section>
   </main>
 
-  <script type="module" src="/astryx/site.js?v=1"></script>
-  <script src="motion.js?v=7" defer></script>
-  <script src="scene.js?v=7" defer></script>
-  <script src="script.js?v=7" defer></script>
-  <script src="checker.js?v=7" defer></script>
-  <script src="hairline.js?v=7" defer></script>
+  <script src="menus.js?v=8" defer></script>
+  <script src="motion.js?v=8" defer></script>
+  <script src="scene.js?v=8" defer></script>
+  <script src="script.js?v=8" defer></script>
+  <script src="checker.js?v=8" defer></script>
+  <script src="hairline.js?v=8" defer></script>
 </body>
 </html>

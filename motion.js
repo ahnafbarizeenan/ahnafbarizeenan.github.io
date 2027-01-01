@@ -1,4 +1,4 @@
-/* Tracker demo size, shrinking headline and menu underline. No libraries. */
+/* Tracker demo size and menu underline. No libraries. */
 (function () {
   'use strict';
 
