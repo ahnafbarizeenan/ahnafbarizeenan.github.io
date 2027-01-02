@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Excel Formulas for Accountants: 8 to Learn First</title>
-  <meta name="description" content="Eight Excel formulas for accounting students, with audit examples for monthly totals, matching, duplicate invoices and cut-off dates.">
+  <meta name="description" content="Eight Excel formulas for accountants, used in order on one invoice list: clean it, find duplicates, check dates, total accounts and compare.">
   <meta name="author" content="Ahnaf Bari Zeenan">
   <link rel="canonical" href="https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="Ahnaf Bari Zeenan's blog" href="/blog/feed.xml">
   <meta property="og:title" content="Excel Formulas for Accountants: 8 to Learn First">
-  <meta property="og:description" content="Eight Excel formulas for accounting students, with audit examples for monthly totals, matching, duplicate invoices and cut-off dates.">
+  <meta property="og:description" content="Eight Excel formulas for accountants, used in order on one invoice list: clean it, find duplicates, check dates, total accounts and compare.">
   <meta property="og:url" content="https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html">
   <meta property="og:image" content="https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg">
   <meta name="twitter:card" content="summary">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2027-01-01">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Excel Formulas for Accountants: 8 to Learn First, With Audit Examples", "description": "Eight Excel formulas for accounting students, with audit examples for monthly totals, matching, duplicate invoices and cut-off dates.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "mainEntityOfPage": "https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html", "image": "https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg", "author": {"@type": "Person", "@id": "https://ahnafbarizeenan.github.io/#person", "name": "Ahnaf Bari Zeenan", "url": "https://ahnafbarizeenan.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahnafbarizeenan.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ahnafbarizeenan.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Excel Formulas for Accountants: 8 to Learn First, With Audit Examples", "item": "https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html"}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Eight Excel Formulas for Accountants, in the Order You'd Use Them on an Invoice List", "description": "Eight Excel formulas for accountants, used in order on one invoice list: clean it, find duplicates, check dates, total accounts and compare.", "datePublished": "2027-01-01", "dateModified": "2027-01-02", "inLanguage": "en", "mainEntityOfPage": "https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html", "image": "https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg", "author": {"@type": "Person", "@id": "https://ahnafbarizeenan.github.io/#person", "name": "Ahnaf Bari Zeenan", "url": "https://ahnafbarizeenan.github.io/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahnafbarizeenan.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ahnafbarizeenan.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Eight Excel Formulas for Accountants, in the Order You'd Use Them on an Invoice List", "item": "https://ahnafbarizeenan.github.io/blog/excel-formulas-for-accountants.html"}]}]</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..100,400..700;1,100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -55,60 +55,36 @@
   </header>
   <main id="main-content" class="container blog-main">
     <article class="post">
-<h1>Excel Formulas for Accountants: 8 to Learn First, With Audit Examples</h1>
-<p class="post-meta"><a href="/" rel="author">Ahnaf Bari Zeenan</a> · <time datetime="2027-01-01">1 January 2027</time></p>
-<p><em>Simple formulas for totals, matching, duplicates and cut-off checks. This story was written with the assistance of AI.</em></p>
-<p>The most useful Excel formulas for accountants are SUMIFS, XLOOKUP, COUNTIFS, EOMONTH, ROUND, ABS, TRIM and IFERROR. Between them they add up accounts, match records, find duplicates and check dates.</p>
-<p>I'm a Chartered Accountancy student in Dhaka, so the examples here lean towards audit. They all use one small invoice list:</p>
-<ul>
-<li>column A: vendor</li>
-<li>column B: invoice number</li>
-<li>column C: date</li>
-<li>column D: amount</li>
-<li>column E: account</li>
-</ul>
-<p>The data runs from row 2 to row 500.</p>
-<h2 id="1-how-do-you-total-one-account-for-one-month">1. How do you total one account for one month?</h2>
-<p>Use SUMIFS. It adds the amounts that meet every condition you give it.</p>
-<p><code>=SUMIFS(D2:D500, E2:E500, "Repairs", C2:C500, "&gt;="&amp;DATE(2026,12,1), C2:C500, "&lt;="&amp;DATE(2026,12,31))</code></p>
-<p>This gives you the Repairs total for December 2026. You can compare it with the ledger balance for the same month.</p>
-<h2 id="2-how-do-you-match-an-invoice-to-another-list">2. How do you match an invoice to another list?</h2>
-<p>Use XLOOKUP. It finds a value in one column and returns the matching value from another.</p>
-<p><code>=XLOOKUP("INV-007", B2:B500, D2:D500, "Not found")</code></p>
-<p>It looks for an exact match unless you tell it otherwise. The last part is the message you see when there's no match.</p>
-<p><a href="https://support.microsoft.com/en-us/excel/functions/xlookup-function">Microsoft says</a> XLOOKUP isn't available in Excel 2016 or 2019. In those versions, use INDEX and MATCH:</p>
-<p><code>=INDEX(D2:D500, MATCH("INV-007", B2:B500, 0))</code></p>
-<h2 id="3-how-do-you-find-duplicate-invoices-in-excel">3. How do you find duplicate invoices in Excel?</h2>
-<p>Use COUNTIFS to count how often the same vendor and invoice number appear together.</p>
+<h1>Eight Excel Formulas for Accountants, in the Order You&#x27;d Use Them on an Invoice List</h1>
+<p class="post-meta"><a href="/" rel="author">Ahnaf Bari Zeenan</a> · <time datetime="2027-01-01">1 January 2027</time>, updated 2 January 2027</p>
+<p><em>A worked example for accounting and audit students. This story was written with the assistance of AI.</em></p>
+<p>Picture a list of invoices in Excel: vendor in column A, invoice number in B, date in C, amount in D and account in E, from row 2 to row 500. Eight formulas will take you from that raw list to one you can test.</p>
+<h2 data-q="Why does an Excel lookup fail when the value is there?" id="clean-it-first">Clean it first</h2>
+<p>A lookup often fails on a value you can see because of an extra space. "INV-009 " with a space at the end doesn't match "INV-009". <code>=TRIM(B2)</code> removes the spaces at both ends. Put the result in a new column and leave the original alone, so anyone can see what you changed.</p>
+<h2 data-q="How do you find duplicate invoices in Excel?" id="look-for-invoices-entered-twice">Look for invoices entered twice</h2>
+<p>Use COUNTIFS to count how often the same vendor and invoice number appear together:</p>
 <p><code>=IF(COUNTIFS($A$2:$A$500, A2, $B$2:$B$500, B2)&gt;1, "Check", "")</code></p>
-<p>Put it in row 2 and copy it down. Every row marked "Check" has at least one twin. Open the actual invoices before you call it an error, because the data entry may be wrong and the payment fine.</p>
-<p>This won't catch "INV-001" typed as "INV 001". I wrote a small <a href="https://github.com/ahnafbarizeenan/duplicate-invoice-checker">duplicate invoice checker in Python</a> that does.</p>
-<h2 id="4-how-do-you-check-that-an-entry-is-in-the-right-month">4. How do you check that an entry is in the right month?</h2>
-<p>Use EOMONTH, which returns the last day of a month.</p>
+<p>Copy it down the list. Open the invoices behind each marked row before you call it an error, because the entry may be wrong and the payment fine.</p>
+<p>This formula misses "INV-001" typed as "INV 001". My <a href="https://github.com/ahnafbarizeenan/duplicate-invoice-checker">duplicate invoice checker</a>, written in Python, catches that one.</p>
+<h2 id="check-the-dates">Check the dates</h2>
 <p><code>=IF(EOMONTH(C2,0)=DATE(2026,12,31), "In period", "Check")</code></p>
-<p>This is a quick first step for cut-off testing. It only reads the date someone typed, so you still need the delivery note or invoice to see when the sale or purchase really happened.</p>
-<h2 id="5-why-does-excel-show-a-difference-when-two-totals-look-equal">5. Why does Excel show a difference when two totals look equal?</h2>
-<p>Excel stores some decimals with tiny rounding differences, so two totals that both show 100.30 may not be exactly equal. ROUND fixes the comparison.</p>
-<p><code>=ROUND(D2-F2, 2)=0</code></p>
-<p>Here F2 holds the figure you're comparing with. The answer is TRUE when the two agree to two decimal places.</p>
-<h2 id="6-how-do-you-flag-large-differences">6. How do you flag large differences?</h2>
-<p>Use ABS. It ignores the minus sign, so you catch differences in both directions.</p>
-<p><code>=IF(ABS(D2-F2)&gt;1000, "Review", "")</code></p>
-<p>Replace 1000 with the limit that applies to your work. In an audit, the team sets that limit, so ask before you choose a number.</p>
-<h2 id="7-why-does-a-lookup-fail-when-the-value-is-there">7. Why does a lookup fail when the value is there?</h2>
-<p>Often it's an extra space. "INV-009 " with a space at the end is different from "INV-009". TRIM removes spaces from the start and end.</p>
-<p><code>=TRIM(B2)</code></p>
-<p>Put the cleaned values in a new column and leave the original alone, so anyone can see what you changed.</p>
-<h2 id="8-should-you-hide-errors-with-iferror">8. Should you hide errors with IFERROR?</h2>
-<p>Only when you know why the error is there. <a href="https://support.microsoft.com/en-us/excel/functions/iferror-function">IFERROR</a> replaces any error with the value you choose.</p>
-<p><code>=IFERROR(D2/F2, "No prior figure")</code></p>
-<p>That's fine when F2 is empty because the account is new. But IFERROR catches every type of error, including a misspelt formula name or a deleted cell. If you return 0 or a blank, a broken formula can look like a clean result.</p>
-<h2 id="which-excel-formula-should-an-accounting-student-learn-first">Which Excel formula should an accounting student learn first?</h2>
-<p>SUMIFS. Checking an account total is an everyday job, and COUNTIFS works almost the same way, so you learn two at once. Move on to XLOOKUP next, or INDEX and MATCH if your office uses an older version.</p>
-<p>Try them on a list of 20 made-up invoices. Add one duplicate and one wrong date, then see if your formulas find them.</p>
-<p><em>I'm Ahnaf Bari Zeenan, a Chartered Accountancy student at ICAB and an article student in Dhaka, Bangladesh. My projects are on <a href="https://ahnafbarizeenan.github.io/">my portfolio</a>.</em></p>
+<p>EOMONTH returns the last day of a month, so this marks anything outside December 2026. It's a start on cut-off testing. It reads only the date somebody typed, and the delivery note may tell a different story.</p>
+<h2 data-q="How do you total one account for one month in Excel?" id="add-up-one-account">Add up one account</h2>
+<p>SUMIFS adds the amounts that meet every condition you give it. This one totals Repairs for December:</p>
+<p><code>=SUMIFS(D2:D500, E2:E500, "Repairs", C2:C500, "&gt;="&amp;DATE(2026,12,1), C2:C500, "&lt;="&amp;DATE(2026,12,31))</code></p>
+<p>If you learn only one formula from this page, make it SUMIFS. COUNTIFS works almost the same way, so the second comes nearly free.</p>
+<h2 id="compare-with-another-list">Compare with another list</h2>
+<p>To bring in a figure from elsewhere, use XLOOKUP:</p>
+<p><code>=XLOOKUP("INV-007", B2:B500, D2:D500, "Not found")</code></p>
+<p>Excel 2016 and 2019 <a href="https://support.microsoft.com/en-us/excel/functions/xlookup-function">don't have it</a>. There, <code>=INDEX(D2:D500, MATCH("INV-007", B2:B500, 0))</code> does the same job.</p>
+<p>Say the figure you're comparing with is now in column F. Excel stores some decimals with tiny rounding differences, so two amounts that both show 100.30 may not be equal. <code>=ROUND(D2-F2, 2)=0</code> gives TRUE when they agree to two decimal places.</p>
+<p>To see only the big differences, use <code>=IF(ABS(D2-F2)&gt;1000, "Review", "")</code>. ABS ignores the minus sign, so you catch them in both directions. In an audit the team sets that limit, so ask before you pick a number.</p>
+<h2 data-q="Should you hide Excel errors with IFERROR?" id="be-careful-with-iferror">Be careful with IFERROR</h2>
+<p>Hide an error only when you know why it's there. <code>=IFERROR(D2/F2, "No prior figure")</code> is fine when F2 is empty because the account is new.</p>
+<p>But <a href="https://support.microsoft.com/en-us/excel/functions/iferror-function">IFERROR</a> catches everything, including a misspelt formula name or a deleted cell. If it returns 0 or a blank, a broken formula looks like a clean result.</p>
+<p>To practise, make up 20 invoices, add one duplicate and one wrong date, and see whether your formulas find them.</p>
     </article>
-    <aside class="post-more"><h2>More articles</h2><ul><li><a href="/blog/ca-vs-acca-in-bangladesh.html">CA vs ACCA in Bangladesh: Differences, Cost, Time and Which to Choose</a></li><li><a href="/blog/python-for-accounting-and-finance.html">Python for Accounting and Finance: What It Does and How to Start</a></li><li><a href="/blog/how-to-become-a-ca-in-bangladesh.html">How to Become a Chartered Accountant (CA) in Bangladesh: ICAB Entry Rules, Fees and Exams</a></li></ul></aside>
+    <aside class="post-more"><h2>More articles</h2><ul><li><a href="/blog/ca-vs-acca-in-bangladesh.html">CA vs ACCA in Bangladesh: Start With Who Signs the Audit</a></li><li><a href="/blog/python-for-accounting-and-finance.html">Python for Accounting and Finance: Find a Tk 27 Mistake With Your First Script</a></li><li><a href="/blog/how-to-become-a-ca-in-bangladesh.html">How to Become a CA in Bangladesh, Step by Step</a></li></ul></aside>
   </main>
   <footer class="container footer-bottom blog-footer">
     <span>© Ahnaf Bari Zeenan</span><span>Dhaka, Bangladesh</span><a href="/" class="back-top">Portfolio</a>
