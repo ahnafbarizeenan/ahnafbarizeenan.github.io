@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#1F614E"/>
+  <rect width="64" height="64" rx="14" fill="#B92D27"/>
   <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="500"
-        fill="#F8F5EF" letter-spacing="-1">A<tspan fill="#C9A86A">.</tspan></text>
+        fill="#FFFFFF" letter-spacing="-1">A<tspan fill="#FFFFFF">.</tspan></text>
 </svg>

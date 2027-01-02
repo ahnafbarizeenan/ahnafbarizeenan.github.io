@@ -26,7 +26,7 @@
 .post pre code { padding: 0; background: none; overflow-wrap: normal; }
 .post table { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1rem; }
 .post th, .post td { border-bottom: 1px solid var(--rule); padding: 0.5rem 1rem 0.5rem 0; text-align: left; }
-.post-more { margin-top: 4rem; padding: 2rem; background: var(--yellow); }
+.post-more { margin-top: 4rem; padding: 2rem; background: var(--paper); }
 .post-more h2 { font-size: var(--text-body); margin: 0 0 1rem; }
 .post-more ul { padding-left: 1.5rem; margin: 0; }
 .qa-search { margin: 2rem 0 1rem; }

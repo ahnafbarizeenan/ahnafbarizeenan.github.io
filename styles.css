@@ -1,44 +1,47 @@
 /* ==========================================================================
    Ahnaf Bari Zeenan, site styles
 
-   The look comes from a carbon-copy invoice book: a white original, a pink
-   duplicate and a yellow triplicate, blue carbon ink, and a red pencil that
-   marks what matched. Red is only ever used for a pencil mark.
+   The colours come from the red cloth-bound account books (khata) that shops
+   in Bangladesh still use. The red was read off a photo of a binder's
+   workshop in Chattogram (#D94039) and darkened until small text on it is easy to read.
+   One red, black ink and white paper. Blue is only pen on an invoice, and
+   yellow is only the highlighter in the checker.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg: hsl(240, 20%, 98%);
-  --bg-elevated: hsl(0, 0%, 100%);
-  --surface-tint: hsl(232, 24%, 94%);
-  --ink: hsl(232, 52%, 17%);
-  --ink-secondary: hsl(232, 26%, 30%);
-  --muted: hsl(232, 18%, 40%);
-  --rule: hsla(232, 52%, 17%, 0.16);
-  --rule-strong: hsla(232, 52%, 17%, 0.4);
-  --field: hsla(232, 52%, 17%, 0.5);
-  --accent: hsl(232, 62%, 38%);
-  --accent-hover: hsl(232, 66%, 28%);
-  --on-accent: hsl(0, 0%, 100%);
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --surface-tint: #f0efed;
+  --ink: #1a1918;
+  --ink-secondary: #3d3b38;
+  --muted: #63605b;
+  --rule: rgba(26, 25, 24, 0.16);
+  --rule-strong: rgba(26, 25, 24, 0.4);
+  --field: rgba(26, 25, 24, 0.5);
+  --accent: #b92d27;
+  --accent-hover: #8a2d2d;
+  --on-accent: #ffffff;
 
-  --pink: hsl(346, 76%, 88%);
-  --yellow: hsl(48, 88%, 78%);
-  --band-ink: hsl(232, 58%, 28%);
-  --pencil: hsl(4, 74%, 48%);
-  --flag: hsl(346, 76%, 88%);
-  --flag-ink: hsl(232, 52%, 17%);
+  --paper: #efeeec;
+  --copy: #e9e5da; /* the second sheet of each invoice */
+  --pen: #1f3f94;
+  --band-ink: #b92d27;
+  --pencil: #d2322b;
+  --flag: #ffe45c;
+  --flag-ink: #1a1918;
 
   /* Paper keeps its colour in every theme */
-  --paper-ink: hsl(232, 52%, 17%);
+  --paper-ink: #1a1918;
 
-  --term-bg: hsl(232, 52%, 13%);
-  --term-bar: hsl(232, 46%, 17%);
+  --term-bg: #1a1918;
+  --term-bar: #262422;
   --term-border: hsla(0, 0%, 100%, 0.16);
-  --term-ink: hsl(232, 40%, 94%);
-  --term-muted: hsl(232, 24%, 76%);
-  --term-green: hsl(346, 76%, 86%);
-  --term-brass: hsl(48, 88%, 76%);
+  --term-ink: #eeece8;
+  --term-muted: #b0aca5;
+  --term-green: #ffffff;
+  --term-brass: #ffe45c;
 
   --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -65,13 +68,12 @@
   /* Three layers: the page, paper lying on it, and glass above both. Glass is only for
      things that content slides under: the top bar, the menus and the phone result bar.
      All shadows fall the same way, as if from one light. */
-  --glass: hsla(240, 20%, 98%, 0.82);
-  --glass-edge: hsla(0, 0%, 100%, 0.7);
+  --glass: rgba(255, 255, 255, 0.84);
+  --glass-edge: rgba(255, 255, 255, 0.7);
   --glass-blur: blur(16px) saturate(1.6);
-  --shadow-paper: 16px 24px 32px -16px hsla(232, 52%, 17%, 0.32);
-  --shadow-slip: 0 0 0 1px hsla(232, 52%, 17%, 0.14), 8px 8px 16px -4px hsla(232, 52%, 17%, 0.24);
-  --shadow-glass: 16px 24px 32px -8px hsla(232, 52%, 17%, 0.24);
-  --lamp: radial-gradient(112vmax 96vmax at 8% -16%, hsl(40, 100%, 95%) 16%, hsl(0, 0%, 100%) 100%);
+  --shadow-paper: 16px 24px 32px -16px rgba(26, 25, 24, 0.28);
+  --shadow-slip: 0 0 0 1px rgba(26, 25, 24, 0.14), 8px 8px 16px -4px rgba(26, 25, 24, 0.2);
+  --shadow-glass: 16px 24px 32px -8px rgba(26, 25, 24, 0.2);
   --measure: 34rem; /* about 70 letters a line */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -79,53 +81,52 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: hsl(232, 46%, 11%);
-  --bg-elevated: hsl(232, 38%, 16%);
-  --surface-tint: hsl(232, 32%, 22%);
-  --ink: hsl(232, 40%, 95%);
-  --ink-secondary: hsl(232, 26%, 84%);
-  --muted: hsl(232, 20%, 72%);
-  --rule: hsla(232, 60%, 92%, 0.18);
-  --rule-strong: hsla(232, 60%, 92%, 0.42);
-  --field: hsla(232, 60%, 92%, 0.45);
-  --accent: hsl(228, 92%, 80%);
-  --accent-hover: hsl(228, 96%, 88%);
-  --on-accent: hsl(232, 52%, 13%);
+  --bg: #171615;
+  --bg-elevated: #201f1d;
+  --surface-tint: #2e2c29;
+  --ink: #eeece8;
+  --ink-secondary: #d0cdc7;
+  --muted: #aaa69f;
+  --rule: rgba(238, 236, 232, 0.18);
+  --rule-strong: rgba(238, 236, 232, 0.42);
+  --field: rgba(238, 236, 232, 0.45);
+  --accent: #ef5a4f;
+  --accent-hover: #ff8177;
+  --on-accent: #1a1918;
 
-  --pink: hsl(334, 34%, 25%);
-  --yellow: hsl(44, 42%, 20%);
-  --band-ink: hsl(232, 56%, 24%);
-  --glass: hsla(232, 46%, 11%, 0.78);
-  --glass-edge: hsla(232, 60%, 92%, 0.16);
-  --shadow-paper: 16px 24px 32px -16px hsla(232, 52%, 4%, 0.7);
-  --shadow-slip: 0 0 0 1px hsla(232, 60%, 92%, 0.16), 8px 8px 16px -4px hsla(232, 52%, 4%, 0.6);
-  --shadow-glass: 16px 24px 32px -8px hsla(232, 52%, 4%, 0.7);
-  --pencil: hsl(6, 90%, 68%);
-  --term-bg: hsl(232, 52%, 8%);
+  --paper: #201f1d;
+  --band-ink: #7e2420;
+  --glass: rgba(23, 22, 21, 0.8);
+  --glass-edge: rgba(238, 236, 232, 0.14);
+  --shadow-paper: 16px 24px 32px -16px rgba(0, 0, 0, 0.7);
+  --shadow-slip: 0 0 0 1px rgba(238, 236, 232, 0.16), 8px 8px 16px -4px rgba(0, 0, 0, 0.6);
+  --shadow-glass: 16px 24px 32px -8px rgba(0, 0, 0, 0.7);
+  --pencil: #ef5a4f;
+  --term-bg: #0e0d0d;
 }
 
 /* Ambient: the same papers under a warm desk lamp, above and to the left */
 [data-theme="ambient"] {
-  --bg: hsl(36, 70%, 92%);
-  --bg-elevated: hsl(38, 90%, 97%);
-  --surface-tint: hsl(34, 56%, 86%);
-  --ink: hsl(236, 44%, 18%);
-  --ink-secondary: hsl(236, 24%, 28%);
-  --muted: hsl(236, 16%, 36%);
-  --pink: hsl(10, 76%, 82%);
-  --yellow: hsl(42, 90%, 70%);
-  --band-ink: hsl(240, 42%, 26%);
-  --flag: hsl(14, 80%, 84%);
-  --glass: hsla(38, 80%, 94%, 0.8);
+  --bg: #f8f2e6;
+  --bg-elevated: #fffcf5;
+  --surface-tint: #ece2d0;
+  --ink: #241d17;
+  --ink-secondary: #473d34;
+  --muted: #62564a;
+  --paper: #eee4d2;
+  --band-ink: #a82a22;
+  --flag: #ffdc4f;
+  --glass: rgba(252, 246, 235, 0.84);
   --glass-edge: hsla(40, 100%, 98%, 0.8);
   --shadow-paper: 16px 24px 32px -16px hsla(20, 50%, 24%, 0.45);
   --shadow-slip: 0 0 0 1px hsla(20, 50%, 24%, 0.12), 8px 8px 16px -4px hsla(20, 50%, 24%, 0.32);
   --shadow-glass: 16px 24px 32px -8px hsla(20, 50%, 24%, 0.32);
   --lamp: radial-gradient(130vmax 110vmax at 12% -10%, hsl(40, 100%, 98%) 30%, hsl(32, 70%, 88%) 100%);
+  --accent: #a82a22;
 }
 
-/* One lamp, above and to the left. Faint in Light, full in Ambient, off in Dark. */
-:root:not([data-theme="dark"]) body::after {
+/* One lamp, above and to the left. Light and Dark keep the direction of its shadows, without the tint. */
+[data-theme="ambient"] body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -154,7 +155,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--yellow); color: var(--ink); }
+::selection { background: #ffe45c; color: #1a1918; }
 img { display: block; max-width: 100%; height: auto; }
 
 a {
@@ -399,15 +400,15 @@ button {
   box-shadow: var(--shadow-slip);
 }
 
-/* The second of each pair is the pink copy */
-.slip-b { background: hsl(346, 76%, 88%); }
+/* The second of each pair is the copy, on cheaper paper */
+.slip-b { background: var(--copy); }
 .slip strong { font-weight: 600; white-space: nowrap; margin-bottom: auto; }
-.slip span { display: flex; justify-content: space-between; line-height: 1.75rem; border-top: 1px solid hsla(232, 52%, 17%, 0.18); }
-.slip b { position: relative; font-family: var(--font-hand); font-weight: 400; color: hsl(232, 70%, 38%); white-space: nowrap; }
+.slip span { display: flex; justify-content: space-between; line-height: 1.75rem; border-top: 1px solid rgba(26, 25, 24, 0.18); }
+.slip b { position: relative; font-family: var(--font-hand); font-weight: 400; color: var(--pen); white-space: nowrap; }
 
 .ring { position: absolute; inset: -0.25rem -0.75rem; width: calc(100% + 1.5rem); height: calc(100% + 0.5rem); overflow: visible; pointer-events: none; }
 .ring path { fill: none; stroke: var(--pencil); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--ring, 1)); }
-.slip .ring path { stroke: hsl(4, 74%, 48%); }
+.slip .ring path { stroke: #d2322b; }
 
 .why { margin: 0; font-weight: 600; text-wrap: balance; }
 
@@ -426,26 +427,21 @@ button {
 
 .section { padding-block: var(--section-py); }
 .band { background: var(--band); }
-.band-pink { --band: var(--pink); --bg-elevated: hsl(0, 0%, 100%); }
-.band-yellow { --band: var(--yellow); }
-/* In the dark the sheet itself is in shadow and only its edge keeps the paper colour */
-[data-theme="dark"] .band-pink, [data-theme="dark"] .band-yellow, [data-theme="dark"] .post-more { --band: hsl(232, 40%, 17%); background: var(--band); border-top: 1rem solid hsl(346, 76%, 88%); }
-[data-theme="dark"] .band-yellow, [data-theme="dark"] .post-more { border-top-color: hsl(48, 88%, 78%); }
-[data-theme="dark"] .band-pink { --bg-elevated: hsl(232, 46%, 11%); }
-[data-theme="ambient"] .band-pink { --bg-elevated: hsl(38, 90%, 97%); }
+.band-paper { --band: var(--paper); }
 
+/* The cover of the book */
 .band-ink {
   --band: var(--band-ink);
-  --ink: hsl(232, 60%, 97%);
-  --ink-secondary: hsl(232, 50%, 90%);
-  --muted: hsl(232, 44%, 84%);
-  --accent: hsl(346, 76%, 88%);
-  --rule: hsla(232, 80%, 95%, 0.24);
-  --pencil: hsl(8, 96%, 74%);
+  --ink: #ffffff;
+  --ink-secondary: #ffffff;
+  --muted: #ffeae7;
+  --accent: #ffffff;
+  --rule: rgba(255, 255, 255, 0.32);
+  --pencil: #ffffff;
   color: var(--ink);
 }
 
-.band-pink, .band-yellow { --muted: var(--ink-secondary); }
+.band-paper { --muted: var(--ink-secondary); }
 
 .section-title {
   margin: 0 0 3rem;
@@ -501,9 +497,9 @@ button {
 /* An edit Humanizer made: the pencil crosses words out, the carbon pen writes them in */
 .edit { margin: 0; padding: 2.5rem; color: var(--paper-ink); background: hsl(0, 0%, 100%); box-shadow: var(--shadow-paper); }
 .edit-text { --strike: 1; margin: 0 0 2rem; font-size: var(--text-title); line-height: 2.5rem; }
-.edit del { color: hsl(232, 18%, 40%); text-decoration: none; background: linear-gradient(hsl(4, 74%, 48%), hsl(4, 74%, 48%)) 0 55% / calc(var(--strike) * 100%) 2px no-repeat; }
-.edit ins { font-family: var(--font-hand); color: hsl(232, 70%, 38%); text-decoration: none; opacity: var(--strike); }
-.edit figcaption { padding-top: 1rem; border-top: 1px solid hsla(232, 52%, 17%, 0.18); color: hsl(232, 26%, 30%); }
+.edit del { color: #63605b; text-decoration: none; background: linear-gradient(#d2322b, #d2322b) 0 55% / calc(var(--strike) * 100%) 2px no-repeat; }
+.edit ins { font-family: var(--font-hand); color: var(--pen); text-decoration: none; opacity: var(--strike); }
+.edit figcaption { padding-top: 1rem; border-top: 1px solid rgba(26, 25, 24, 0.18); color: #3d3b38; }
 
 /* Interactive Terminal Panel */
 .terminal {
@@ -612,7 +608,7 @@ button {
 .term-chip:hover {
   border-color: var(--term-green);
   color: var(--term-green);
-  background: hsla(160, 48%, 62%, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .terminal-form {
@@ -652,7 +648,7 @@ button {
 }
 
 .terminal-run:hover {
-  background: hsla(160, 48%, 62%, 0.12);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 
@@ -664,14 +660,14 @@ button {
   color: var(--term-green); border-radius: var(--radius);
 }
 .terminal-grow[hidden] { display: none; }
-.terminal-grow:hover { background: hsla(160, 48%, 62%, 0.12); }
+.terminal-grow:hover { background: rgba(255, 255, 255, 0.12); }
 .terminal-grow svg { width: 11px; height: 11px; }
 /* Run button turns into a tick */
 .terminal-run { position: relative; min-width: 3rem; min-height: 2.5rem; }
 .run-tick { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; opacity: 0; }
 .is-done .run-label { opacity: 0; }
 .is-done .run-tick { opacity: 1; }
-.terminal-run.is-done { background: var(--term-green); color: hsl(215, 26%, 12%); }
+.terminal-run.is-done { background: var(--term-green); color: #1a1918; }
 
 
 /* ==========================================================================
