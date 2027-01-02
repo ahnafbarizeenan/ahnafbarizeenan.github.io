@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.37",
+    "@astryxdesign/theme-neutral": "0.7.37",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

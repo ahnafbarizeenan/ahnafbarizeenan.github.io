@@ -2,7 +2,7 @@
 .blog-title, .post h1 { font-weight: 600; font-stretch: 75%; letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 1.5rem; }
 .blog-title { margin-bottom: 3rem; font-stretch: 62%; color: var(--accent); font-size: var(--text-display); line-height: var(--lh-display); }
 .post h1 { font-size: var(--text-heading); line-height: var(--lh-heading); }
-.blog-lead { max-width: 40rem; color: var(--ink-secondary); margin: 0 0 3rem; }
+.blog-lead { max-width: var(--measure); color: var(--ink-secondary); margin: 0 0 3rem; }
 .post-list { list-style: none; margin: 0; padding: 0; max-width: 56rem; }
 .post-list li { border-top: 1px solid var(--rule-strong); }
 .post-list li:last-child { border-bottom: 1px solid var(--rule-strong); }
@@ -16,7 +16,7 @@
 .post-meta { margin: 0 0 2rem; }
 .post h2 { margin: 3rem 0 1rem; }
 .post h3 { font-size: var(--text-body); font-weight: 600; margin: 2rem 0 0.5rem; }
-.post p, .post ul, .post ol { margin: 0 0 1rem; }
+.post p, .post ul, .post ol { max-width: var(--measure); margin: 0 0 1rem; }
 .post li { margin-bottom: 0.5rem; }
 .post-more a { color: var(--ink); }
 .post a { color: var(--accent); }
