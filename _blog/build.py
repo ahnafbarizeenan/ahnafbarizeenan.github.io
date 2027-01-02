@@ -26,7 +26,7 @@ for f in sorted((root / "_blog/posts").glob("*.md")):
 assert len({p["slug"] for p in posts} | {"questions"}) == len(posts) + 1, "duplicate slug"
 posts.sort(key=lambda p: p["date"], reverse=True)
 
-NAV = [("Work", "/#work"), ("About", "/#about"), ("Experience", "/#experience"), ("Debate", "/#debate"), ("Learning", "/#focus"), ("Blog", "/blog/"), ("Connect", "/#connect")]
+NAV = [("Work", "/#work"), ("Experience", "/#experience"), ("Debate", "/#debate"), ("About", "/#about"), ("Blog", "/blog/"), ("Connect", "/#connect")]
 
 CONTROLS = re.search(r'<div class="header-controls".*?</div>', (root / "index.html").read_text(encoding="utf-8"), re.S)[0]  # same buttons as the home page
 

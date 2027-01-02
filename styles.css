@@ -68,9 +68,10 @@
   --glass: hsla(240, 20%, 98%, 0.82);
   --glass-edge: hsla(0, 0%, 100%, 0.7);
   --glass-blur: blur(16px) saturate(1.6);
-  --shadow-paper: 0 24px 32px -24px hsla(232, 52%, 17%, 0.4);
-  --shadow-slip: 0 0 0 1px hsla(232, 52%, 17%, 0.14), 0 8px 16px -8px hsla(232, 52%, 17%, 0.3);
-  --shadow-glass: 0 16px 32px -8px hsla(232, 52%, 17%, 0.24);
+  --shadow-paper: 16px 24px 32px -16px hsla(232, 52%, 17%, 0.32);
+  --shadow-slip: 0 0 0 1px hsla(232, 52%, 17%, 0.14), 8px 8px 16px -4px hsla(232, 52%, 17%, 0.24);
+  --shadow-glass: 16px 24px 32px -8px hsla(232, 52%, 17%, 0.24);
+  --lamp: radial-gradient(112vmax 96vmax at 8% -16%, hsl(40, 100%, 95%) 16%, hsl(0, 0%, 100%) 100%);
   --measure: 34rem; /* about 70 letters a line */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -96,7 +97,9 @@
   --band-ink: hsl(232, 56%, 24%);
   --glass: hsla(232, 46%, 11%, 0.78);
   --glass-edge: hsla(232, 60%, 92%, 0.16);
-  --shadow-glass: 0 16px 32px -8px hsla(232, 52%, 4%, 0.7);
+  --shadow-paper: 16px 24px 32px -16px hsla(232, 52%, 4%, 0.7);
+  --shadow-slip: 0 0 0 1px hsla(232, 60%, 92%, 0.16), 8px 8px 16px -4px hsla(232, 52%, 4%, 0.6);
+  --shadow-glass: 16px 24px 32px -8px hsla(232, 52%, 4%, 0.7);
   --pencil: hsl(6, 90%, 68%);
   --term-bg: hsl(232, 52%, 8%);
 }
@@ -118,16 +121,17 @@
   --shadow-paper: 16px 24px 32px -16px hsla(20, 50%, 24%, 0.45);
   --shadow-slip: 0 0 0 1px hsla(20, 50%, 24%, 0.12), 8px 8px 16px -4px hsla(20, 50%, 24%, 0.32);
   --shadow-glass: 16px 24px 32px -8px hsla(20, 50%, 24%, 0.32);
+  --lamp: radial-gradient(130vmax 110vmax at 12% -10%, hsl(40, 100%, 98%) 30%, hsl(32, 70%, 88%) 100%);
 }
 
-/* The lamp: everything keeps its colour near the light and gets warmer and darker away from it */
-[data-theme="ambient"] body::after {
+/* One lamp, above and to the left. Faint in Light, full in Ambient, off in Dark. */
+:root:not([data-theme="dark"]) body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  background: radial-gradient(130vmax 110vmax at 12% -10%, hsl(40, 100%, 98%) 30%, hsl(32, 70%, 88%) 100%);
+  background: var(--lamp);
   mix-blend-mode: multiply;
 }
 
@@ -464,7 +468,7 @@ button {
 .inline-arrow-link:hover, .record-source:hover { color: var(--accent); text-decoration-thickness: 2px; }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: end; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; }
 .about-copy p { max-width: var(--measure); margin: 0 0 1.5rem; color: var(--ink-secondary); }
 .about-copy p:last-child { margin: 0; }
 /* Ruled rows; !important because Astryx's own spacing rules are written to win */
@@ -483,7 +487,8 @@ button {
 
 .ledger-row:last-child { border-bottom: 1px solid var(--rule-strong); }
 .ledger-period { color: var(--muted); font-variant-numeric: tabular-nums; }
-.ledger h3, .record-event h3, .learning dt { margin: 0; font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em; }
+.learning dt { font-weight: 600; }
+.ledger h3, .record-event h3 { margin: 0; font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em; }
 .ledger-org, .ledger-desc { margin: 0; color: var(--ink-secondary); }
 
 /* Work */
@@ -696,12 +701,15 @@ button {
 .record-source { grid-column: 2; grid-row: 1; position: relative; }
 .record-source::before, .back-top::before { content: ""; position: absolute; inset: -0.5rem; }
 .record-note { max-width: var(--measure); margin: 3rem 0 0; color: var(--muted); }
+.ringed .ring { inset: -0.25rem -0.875rem; width: calc(100% + 1.75rem); }
 .ringed { position: relative; margin-inline: 0.5rem; font-weight: 600; white-space: nowrap; color: var(--ink); }
 
 /* Learning */
 .learning { margin: 0; }
 .learning > div { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 0.5rem 2rem; padding-block: 1.5rem; align-items: baseline; border-top: 1px solid var(--rule-strong); }
 .learning > div:last-child { border-bottom: 1px solid var(--rule-strong); }
+.learn { margin-top: 4rem; }
+.learn h3 { margin: 0 0 1.5rem; font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em; }
 .learning dd { margin: 0; max-width: var(--measure); color: var(--ink-secondary); }
 
 /* ==========================================================================
@@ -710,7 +718,7 @@ button {
 
 .checker { margin-bottom: 8rem; }
 .checker-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 4rem; margin-bottom: 2rem; }
-.checker-head .work-desc { margin: 0; }
+.checker-head .work-desc { margin: 1rem 0 0; }
 .checker-head .inline-arrow-link { flex-shrink: 0; }
 .checker-body { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); background: var(--bg-elevated); box-shadow: var(--shadow-paper); }
 
@@ -803,7 +811,7 @@ button {
    ========================================================================== */
 
 @media (max-width: 1120px) {
-  :root { --text-heading: 3rem; --lh-heading: 3rem; }
+  :root { --text-heading: 2.5rem; --lh-heading: 2.5rem; }
   .slips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .slips > :nth-child(1) { grid-area: 1 / 1; }
   .slips > :nth-child(2) { grid-area: 1 / 2; }
@@ -874,6 +882,12 @@ button {
   .invoices tbody th { grid-column: 2 / -1; padding-left: 0.5rem; }
   .invoices [data-key="invoice_no"] { grid-column: 2; }
   .invoices td:last-child { padding: 0; }
+}
+
+@media (max-width: 420px) {
+  .slip { padding-inline: 0.5rem; }
+  .scene:not(.is-live) .slip { height: auto; min-height: 8rem; }
+  .slip strong { white-space: normal; line-height: 1.25rem; }
 }
 
 @media (max-width: 360px) {
