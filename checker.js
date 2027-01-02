@@ -41,6 +41,8 @@
 
   if (typeof document === 'undefined') { module.exports = { findDuplicates: findDuplicates, amountKey: amountKey, dayNumber: dayNumber }; return; }
 
+  window.findDuplicates = findDuplicates; // scene.js asks the same rules who is right
+
   const root = document.getElementById('invoice-checker');
   if (!root) return;
   const rows = Array.from(root.querySelectorAll('tbody tr'));
