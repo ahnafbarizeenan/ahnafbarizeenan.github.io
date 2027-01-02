@@ -7,9 +7,10 @@
 
   /* 1. Active Section Nav */
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  function target(link) { return link.dataset.section || link.getAttribute('href').slice(1); }
   const sections = navLinks
     .map(function (link) {
-      const id = link.getAttribute('href').slice(1);
+      const id = target(link);
       return document.getElementById(id);
     })
     .filter(Boolean);
@@ -28,8 +29,7 @@
       }
     }
     navLinks.forEach(function (link) {
-      const target = link.getAttribute('href').slice(1);
-      link.classList.toggle('is-active', target === activeId);
+      link.classList.toggle('is-active', target(link) === activeId);
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });

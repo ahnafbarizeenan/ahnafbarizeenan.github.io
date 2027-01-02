@@ -18,11 +18,14 @@
   <meta property="og:title" content="Ahnaf Bari Zeenan | CA Student in Dhaka, Bangladesh">
   <meta property="og:description" content="I'm Ahnaf Bari Zeenan, a CA student at ICAB in Dhaka, Bangladesh. See my Python tools for audit work, my debate results and my articles.">
   <meta property="og:url" content="https://ahnafbarizeenan.github.io/">
-  <meta property="og:image" content="https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ahnafbarizeenan.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahnaf Bari Zeenan, CA student in Dhaka, next to two invoices with the matching details ringed in red">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ahnaf Bari Zeenan | CA Student in Dhaka, Bangladesh">
   <meta name="twitter:description" content="I'm Ahnaf Bari Zeenan, a CA student at ICAB in Dhaka, Bangladesh. See my Python tools for audit work, my debate results and my articles.">
-  <meta name="twitter:image" content="https://ahnafbarizeenan.github.io/images/ahnaf-bari-zeenan.jpg">
+  <meta name="twitter:image" content="https://ahnafbarizeenan.github.io/images/share.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -84,20 +87,10 @@
           "Chartered Accountancy",
           "Audit",
           "Taxation",
-          "Finance",
-          "FinTech",
-          "Artificial Intelligence",
-          "Data Science",
-          "Machine Learning",
-          "Data Analytics",
-          "Business Intelligence",
           "Python",
-          "Content Strategy",
-          "SEO",
-          "Digital Marketing",
-          "Public Speaking",
           "Competitive Debating",
-          "Debate Coaching"
+          "Debate Coaching",
+          "Public Speaking"
         ],
         "sameAs": [
           "https://github.com/ahnafbarizeenan",
@@ -132,7 +125,7 @@
   </script>
 
   <link rel="alternate" type="application/rss+xml" title="Ahnaf Bari Zeenan's blog" href="/blog/feed.xml">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -149,8 +142,8 @@
             <li><a href="#experience" class="nav-link">Experience</a></li>
             <li><a href="#debate" class="nav-link">Debate</a></li>
             <li><a href="#focus" class="nav-link">Learning</a></li>
+            <li><a href="/blog/" class="nav-link" data-section="writing">Blog</a></li>
             <li><a href="#connect" class="nav-link">Connect</a></li>
-            <li><a href="/blog/" class="nav-link">Blog</a></li>
           </ul>
         </nav>
 
@@ -180,7 +173,7 @@
         <h1 class="hero-title"><span>Ahnaf</span> <span>Bari</span> <span>Zeenan</span></h1>
         <div class="hero-row">
           <div class="hero-content">
-            <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh. I wrote a tool that finds invoices that may have been paid twice.</p>
+            <p class="hero-lead">I’m a Chartered Accountancy student in Dhaka, Bangladesh, and I’d like to work where audit and AI meet. I wrote a tool that finds invoices that may have been paid twice.</p>
             <div class="hero-actions">
               <a href="#work" id="cta-work" class="btn-primary">Try the invoice checker</a>
               <a href="#debate" id="cta-debate" class="link-quiet">Debate results</a>
@@ -217,12 +210,12 @@
 
     <section class="section band band-pink" id="work">
       <div class="container">
-        <h2 class="section-title">Work</h2>
+        <h2 class="sr-only">Work</h2>
         <div class="checker" id="invoice-checker">
           <div class="checker-head">
             <div>
               <h3 class="work-title">Duplicate Invoice Checker</h3>
-              <p class="work-desc">My Python tool finds invoices that may have been recorded or paid twice, even when the number was typed differently. Change a number, date or amount below and it checks the list again.</p>
+              <p class="work-desc">My Python tool finds invoices that may have been recorded or paid twice, even when the number was typed differently. Here are the same eight invoices. Change a number, date or amount and it checks the list again.</p>
             </div>
             <a href="https://github.com/ahnafbarizeenan/duplicate-invoice-checker" id="project-invoice-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </div>
@@ -256,6 +249,18 @@
             </div>
           </div>
           <p class="checker-note">The vendors and invoices are made up. This is a JavaScript copy of the Python rules, and nothing you type leaves your browser. Two matching invoices can both be real, so you still check the documents.</p>
+        </div>
+
+        <div class="work-feature work-humanizer">
+          <div>
+            <h3 class="work-title">Humanizer</h3>
+            <p class="work-desc">A free AI humanizer. Paste in up to 500 words from ChatGPT, Gemini or Claude and it cuts the padding and stock phrases. It shows you every edit, and you can put any of your words back. There’s no account to make.</p>
+            <a href="https://humanizer.ahnafbarizeenan.workers.dev/" id="project-humanizer-link" class="btn-primary" target="_blank" rel="noopener">Try Humanizer</a>
+          </div>
+          <figure class="edit">
+            <p class="edit-text" id="edit-text"><del>It is important to note that the</del> <ins>The</ins> workshop<del>, which is scheduled for</del> <ins>on</ins> 14 May<del>, has been</del> <ins>is</ins> designed to <del>facilitate meaningful engagement among</del> <ins>get</ins> all 25 attendees <ins>engaging with one another</ins>.</p>
+            <figcaption>A real edit from Humanizer, in its casual tone. Crossed-out words were cut and blue words were added.</figcaption>
+          </figure>
         </div>
 
         <div class="work-feature">
@@ -297,25 +302,6 @@
             </form>
           </div>
         </div>
-
-        <div class="ledger">
-          <article class="ledger-row work-row">
-            <span class="ledger-period">Free tool</span>
-            <div>
-              <h3>Humanizer</h3>
-              <p>A free AI humanizer. Paste in up to 500 words from ChatGPT, Gemini or Claude and it cuts the padding and stock phrases. There’s no account to make.</p>
-            </div>
-            <a href="https://humanizer.ahnafbarizeenan.workers.dev/" id="project-humanizer-link" class="inline-arrow-link" target="_blank" rel="noopener">Try Humanizer</a>
-          </article>
-          <article class="ledger-row work-row">
-            <span class="ledger-period">2026</span>
-            <div>
-              <h3>This website</h3>
-              <p>Plain HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
-            </div>
-            <a href="https://github.com/ahnafbarizeenan/ahnafbarizeenan.github.io" id="project-site-link" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -324,8 +310,8 @@
         <div>
           <h2 class="section-title">About me</h2>
           <div class="about-copy">
-          <p>I’m training in audit, assurance and taxation at Ali Chowdhury &amp; Co as part of the Chartered Accountancy (CA) course at the Institute of Chartered Accountants of Bangladesh (ICAB).</p>
-          <p>I’m learning Python and data analysis alongside it. So far I’ve used them for two small tools: one looks for invoices that may have been paid twice, and the other keeps track of daily expenses.</p>
+          <p>I’m studying to be a Chartered Accountant (CA) with the Institute of Chartered Accountants of Bangladesh (ICAB). The course includes training at a CA firm, called articleship, and I started mine in July 2026.</p>
+          <p>I’m learning Python and data analysis alongside it. So far I’ve made two small Python tools, one for duplicate invoices and one for daily expenses, and a free website called Humanizer.</p>
           <p>I’ve debated for North South University, and I coach debaters and teach public speaking. I also write about accounting, and I’m learning SEO and content strategy as I go.</p>
           </div>
         </div>
@@ -348,7 +334,6 @@
             <dd><a href="/blog/questions.html" class="inline-arrow-link">Questions I’ve answered</a></dd>
           </div>
         </dl>
-        <p class="aim" data-ink>I’d like to work where audit and AI meet.</p>
       </div>
     </section>
 
@@ -362,13 +347,13 @@
               <h3>Article student</h3>
               <p class="ledger-org">Ali Chowdhury &amp; Co</p>
             </div>
-            <p class="ledger-desc">I’m training in audit, assurance and taxation for the ICAB Chartered Accountancy qualification.</p>
+            <p class="ledger-desc">I’m training in audit, assurance and taxation.</p>
           </article>
           <article class="ledger-row">
             <span class="ledger-period">2024–2025</span>
             <div class="ledger-role">
               <h3>Debater and judge</h3>
-              <p class="ledger-org">North South University (NSUDC)</p>
+              <p class="ledger-org">North South University</p>
             </div>
             <p class="ledger-desc">I spoke and judged at national tournaments between universities. In April 2025 I also worked on a marketing strategy study of 10 Minute School.</p>
           </article>
@@ -393,13 +378,13 @@
           <article class="record-row">
             <div class="record-event">
               <h3>KUET Open 2026</h3>
-              <p class="record-org">Open BP · Unhinged Baby Sharks</p>
+              <p class="record-org">Team Unhinged Baby Sharks, British Parliamentary format</p>
             </div>
             <p class="record-detail">
               We came 1st in rounds 1 and 2 and 2nd in round 4, for 9 team points. Our speaker scores were 77–80.
             </p>
             <a href="https://tanzilahmed1.calicotab.com/kuetopen2026/participants/team/343878/" class="record-source" target="_blank" rel="noopener noreferrer">
-              Tab
+              Results
             </a>
           </article>
           </div>
@@ -410,19 +395,19 @@
           <article class="record-row">
             <div class="record-event">
               <h3>UNDP-DUDS IV 2025</h3>
-              <p class="record-org">NSUDC · Team NSU AZR</p>
+              <p class="record-org">North South University, team NSU AZR</p>
             </div>
             <p class="record-detail">
-              We were 3rd on the team tab after the preliminary rounds, with three wins (over NITER, TCDC and AOC) and 1,086 speaker points.
+              We ranked 3rd of all the teams after the preliminary rounds, with three wins and 1,086 speaker points.
             </p>
             <a href="https://shuvro.calicotab.com/UNDPDUDSiv2025/tab/team/" class="record-source" target="_blank" rel="noopener noreferrer">
-              Tab
+              Results
             </a>
           </article>
           <article class="record-row">
             <div class="record-event">
               <h3>AUSTDC IV 2025</h3>
-              <p class="record-org">NSUDC · Team Nsu TAZ</p>
+              <p class="record-org">North South University, team NSU TAZ</p>
             </div>
             <p class="record-detail">
               We beat DCU in the quarterfinal.
@@ -434,25 +419,25 @@
           <article class="record-row">
             <div class="record-event">
               <h3>FDF Nationals 2025 (Open)</h3>
-              <p class="record-org">Open Division · Team BNB</p>
+              <p class="record-org">Open division, team BNB</p>
             </div>
             <p class="record-detail">
               We won two of three preliminary rounds and reached the quarterfinals. This one was in Bangla.
             </p>
             <a href="https://fdf.calicotab.com/open25/participants/team/254459/" class="record-source" target="_blank" rel="noopener noreferrer">
-              Record
+              Results
             </a>
           </article>
           <article class="record-row">
             <div class="record-event">
               <h3>22nd BDC Pre-Worlds &amp; Dialogue</h3>
-              <p class="record-org">Judge · NSU</p>
+              <p class="record-org">Judge for North South University</p>
             </div>
             <p class="record-detail">
               I judged at the Bangladesh Debate Council’s 22nd Pre-Worlds and at Dialogue 2025, run by NSU.
             </p>
             <a href="https://bdc.calicotab.com/pws25/participants/list/" class="record-source" target="_blank" rel="noopener noreferrer">
-              Panel
+              Judge list
             </a>
           </article>
           </div>
@@ -463,13 +448,13 @@
           <article class="record-row">
             <div class="record-event">
               <h3>GSCDC IV &amp; HGDC Nationals</h3>
-              <p class="record-org">NSU · Team NSU 1</p>
+              <p class="record-org">North South University, team NSU 1</p>
             </div>
             <p class="record-detail">
-              I debated for North South University in British Parliamentary format. We took 2nd place in some rooms, and my ballot shows a speaker score of 78.
+              I debated for North South University in British Parliamentary format. We took 2nd place in some rooms, and I have a speaker score of 78 on one scoresheet.
             </p>
             <a href="https://gscdc2024.calicotab.com/gscdciv2024/results/debate/299304/scoresheets/" class="record-source" target="_blank" rel="noopener noreferrer">
-              Ballot
+              Scoresheet
             </a>
           </article>
           </div>
@@ -480,47 +465,38 @@
           <article class="record-row">
             <div class="record-event">
               <h3>BUTEXDC National Debate Fest</h3>
-              <p class="record-org">October 2022 · Reported by Textile Today</p>
+              <p class="record-org">October 2022, reported by Textile Today</p>
             </div>
             <p class="record-detail">
               I was <b class="ringed">joint Best Speaker<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 9C44 1 97 1 112 14c12 12-12 26-52 27C22 42 1 33 5 20 9 8 48 3 84 6"/></svg></b> at college level with Zulqar Nayeen. 32 teams took part in the school and college segment.
             </p>
             <a href="https://www.textiletoday.com.bd/curtain-falls-auko-tex-presents-butexdc-national-debate-fest-2022" class="record-source" target="_blank" rel="noopener noreferrer">
-              Article
+              News report
             </a>
           </article>
           </div>
         </div>
-        <p class="record-note">I also debated at EWUDC Open 2025 and in charity debates, including the Save Labonno fundraiser. The links go to the tournament tabs and the news report.</p>
+        <p class="record-note">I also debated at EWUDC Open 2025 and in charity debates, including the Save Labonno fundraiser. The links go to the tournaments’ own results pages and the news report.</p>
       </div>
     </section>
 
-    <section class="section sheets-section" id="focus">
+    <section class="section" id="focus">
       <div class="container">
         <h2 class="section-title">What I’m learning</h2>
-        <div class="sheets">
-          <article class="sheet">
-            <div>
-            <h3>Audit and tax</h3>
-            <p>ICAB standards, financial reporting and tax, which I’m studying for the CA exams and using in my articleship.</p>
-            </div>
-            <div class="pillar-figure" data-hairline="loupe" data-label="A magnifying loupe over a ruled sheet"></div>
-          </article>
-          <article class="sheet">
-            <div>
-            <h3>Python and data</h3>
-            <p>Python, data analysis and machine learning, mostly to cut repeated work like matching invoices.</p>
-            </div>
-            <div class="pillar-figure" data-hairline="terminal" data-label="A terminal window with lines of history"></div>
-          </article>
-          <article class="sheet">
-            <div>
-            <h3>Writing and SEO</h3>
-            <p>Explaining accounting in plain words, and learning how people search for it.</p>
-            </div>
-            <div class="pillar-figure" data-hairline="relay" data-label="A hub passing a signal out along its branches"></div>
-          </article>
-        </div>
+        <dl class="learning">
+          <div>
+            <dt>Audit and tax</dt>
+            <dd>ICAB standards, financial reporting and tax, which I’m studying for the CA exams and using in my articleship.</dd>
+          </div>
+          <div>
+            <dt>Python and data</dt>
+            <dd>Python, data analysis and machine learning, mostly to cut repeated work like matching invoices.</dd>
+          </div>
+          <div>
+            <dt>Writing and SEO</dt>
+            <dd>Explaining accounting in plain words, and learning how people search for it.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -543,16 +519,14 @@
         <div class="connect-grid">
           <div>
             <h2 class="section-title">Get in touch</h2>
-            <p class="connect-lead">If you’re a CA student, work in audit or finance, or need a debate coach, send me a message on LinkedIn.</p>
+            <p class="connect-lead">If you’re a CA student, work in audit or finance, or need a debate coach, send me a message.</p>
+            <div class="hero-actions">
+              <a href="https://www.linkedin.com/in/ahnaf-bari-zeenan/" id="social-linkedin" class="btn-primary" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+              <a href="mailto:ahnafbarizeenan@gmail.com" id="contact-email" class="link-quiet">ahnafbarizeenan@gmail.com</a>
+            </div>
           </div>
 
           <ul class="social-list">
-            <li>
-              <a href="https://www.linkedin.com/in/ahnaf-bari-zeenan/" id="social-linkedin" class="social-link" target="_blank" rel="noopener noreferrer">
-                <span>LinkedIn</span>
-                <span class="social-meta"><span>in/ahnaf-bari-zeenan</span></span>
-              </a>
-            </li>
             <li>
               <a href="https://github.com/ahnafbarizeenan" id="social-github" class="social-link" target="_blank" rel="noopener noreferrer">
                 <span>GitHub</span>
@@ -588,17 +562,17 @@
 
         <footer class="footer-bottom">
           <span>© 2027 Ahnaf Bari Zeenan</span>
+          <a href="https://github.com/ahnafbarizeenan/ahnafbarizeenan.github.io" id="project-site-link" class="back-top" target="_blank" rel="noopener noreferrer">Code for this site</a>
           <a href="#top" id="back-to-top" class="back-top">Back to top</a>
         </footer>
       </div>
     </section>
   </main>
 
-  <script src="menus.js?v=8" defer></script>
-  <script src="motion.js?v=8" defer></script>
-  <script src="scene.js?v=8" defer></script>
-  <script src="script.js?v=8" defer></script>
-  <script src="checker.js?v=8" defer></script>
-  <script src="hairline.js?v=8" defer></script>
+  <script src="menus.js?v=9" defer></script>
+  <script src="motion.js?v=9" defer></script>
+  <script src="scene.js?v=9" defer></script>
+  <script src="script.js?v=9" defer></script>
+  <script src="checker.js?v=9" defer></script>
 </body>
 </html>

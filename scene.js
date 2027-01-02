@@ -1,6 +1,6 @@
 /* Scroll motion. Each piece follows the scrollbar, so scrolling back rewinds it.
    1. Eight sample invoices land in a pile, line up, then the duplicates pair off.
-   2. Red pencil rings and one sentence of ink fill in as they are read.
+   2. Red pencil rings and the crossed-out words in the Humanizer edit draw as they are read.
    With reduced motion nothing here runs and the page shows the finished state. */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     spots = slips.map(function (_, i) {
       const pair = i >> 1, slot = ORDER[i];
       return {
-        pile: { x: W / 2 + PILE[i][0] * Math.min(W, 1280) - w / 2, y: 24 + PILE[i][1] * H * .62 },
+        pile: { x: W / 2 + PILE[i][0] * Math.min(W, 1280) - w / 2, y: top + PILE[i][1] * 2 * Math.max(0, H - top - h - 16) },
         grid: cell(slot % cols, Math.floor(slot / cols)),
         pair: wide ? cell(pair, i % 2) : cell(i % 2, pair)
       };
@@ -58,29 +58,22 @@
   function draw(p) {
     slips.forEach(function (el, i) {
       const s = spots[i], late = ORDER[i] * .012;
-      const a = ease(part(p, .05 + late, .26 + late)), b = ease(part(p, .42 + (i >> 1) * .03, .6 + (i >> 1) * .03));
+      const a = ease(part(p, .02 + late, .24 + late)), b = ease(part(p, .38 + (i >> 1) * .03, .56 + (i >> 1) * .03));
       const x = mix(mix(s.pile.x, s.grid.x, a), s.pair.x, b), y = mix(mix(s.pile.y, s.grid.y, a), s.pair.y, b);
       const lift = Math.sin(Math.PI * b) * (i % 2 ? 5 : -5);
       el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (TILT[i] * (1 - a) + lift).toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
     });
     scene.style.setProperty('--ring', ease(part(p, .7, .84)).toFixed(3));
     whys.forEach(function (el, k) { el.style.opacity = part(p, .72 + k * .025, .78 + k * .025); });
-    [[.24, .3, .38, .42], [.42, .46, .62, .66], [.66, .7, 2, 3]].forEach(function (t, k) {
+    [[-2, -1, .3, .35], [.35, .4, .58, .63], [.63, .68, 2, 3]].forEach(function (t, k) {
       const o = Math.min(part(p, t[0], t[1]), 1 - part(p, t[2], t[3]));
       lines[k].style.opacity = o;
       lines[k].style.transform = 'translateY(' + ((1 - o) * (p < t[1] ? 16 : -16)).toFixed(1) + 'px)';
     });
   }
 
-  /* One sentence inks in word by word, and the pencil ring draws itself */
-  const ink = document.querySelector('[data-ink]');
-  const words = ink.textContent.split(' ').map(function (word) {
-    const s = document.createElement('span');
-    s.textContent = word;
-    return s;
-  });
-  ink.textContent = '';
-  words.forEach(function (s, i) { if (i) ink.append(' '); ink.append(s); });
+  /* The pencil ring and the Humanizer edit draw themselves */
+  const edit = document.getElementById('edit-text');
   const ringed = document.querySelector('.ringed');
 
   /* How far an element has come up the screen: 0 at the bottom edge, 1 at `end` */
@@ -96,8 +89,7 @@
     current += (target - current) * .16;              // a little weight, so a wheel click doesn't jerk
     if (Math.abs(target - current) < .0005) current = target;
     if (current !== shown) { draw(current); shown = current; }
-    const t = risen(ink, .35) * (words.length + 1);
-    words.forEach(function (s, i) { s.style.opacity = (.16 + .84 * clamp(t - i)).toFixed(2); });
+    edit.style.setProperty('--strike', ease(risen(edit, .4)).toFixed(3));
     ringed.style.setProperty('--ring', ease(risen(ringed, .55)).toFixed(3));
     running = current !== target;
     if (running) requestAnimationFrame(frame);

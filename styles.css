@@ -17,6 +17,7 @@
   --muted: hsl(232, 18%, 40%);
   --rule: hsla(232, 52%, 17%, 0.16);
   --rule-strong: hsla(232, 52%, 17%, 0.4);
+  --field: hsla(232, 52%, 17%, 0.5);
   --accent: hsl(232, 62%, 38%);
   --accent-hover: hsl(232, 66%, 28%);
   --on-accent: hsl(0, 0%, 100%);
@@ -74,6 +75,7 @@
   --muted: hsl(232, 20%, 72%);
   --rule: hsla(232, 60%, 92%, 0.18);
   --rule-strong: hsla(232, 60%, 92%, 0.42);
+  --field: hsla(232, 60%, 92%, 0.45);
   --accent: hsl(228, 92%, 80%);
   --accent-hover: hsl(228, 96%, 88%);
   --on-accent: hsl(232, 52%, 13%);
@@ -82,8 +84,6 @@
   --yellow: hsl(44, 42%, 20%);
   --band-ink: hsl(232, 56%, 24%);
   --pencil: hsl(6, 90%, 68%);
-  --flag: hsl(342, 44%, 36%);
-  --flag-ink: hsl(346, 76%, 95%);
   --term-bg: hsl(232, 52%, 8%);
 }
 
@@ -355,7 +355,7 @@ button {
 
 .why { margin: 0; font-weight: 600; text-wrap: balance; }
 
-.scene.is-live { height: 400vh; padding: 0; }
+.scene.is-live { height: 230vh; padding: 0; }
 .is-live .scene-stage { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); max-width: none; padding: 0; overflow: clip; }
 .is-live .scene-words { position: absolute; top: 2.5rem; left: max(var(--pad-x), calc(50vw - var(--max-w) / 2 + var(--pad-x))); right: var(--pad-x); margin: 0; }
 .is-live .scene-line { position: absolute; inset: 0 0 auto 0; opacity: 0; }
@@ -372,7 +372,10 @@ button {
 .band { background: var(--band); }
 .band-pink { --band: var(--pink); --bg-elevated: hsl(0, 0%, 100%); }
 .band-yellow { --band: var(--yellow); }
-[data-theme="dark"] .band-pink { --bg-elevated: hsl(232, 38%, 14%); }
+/* In the dark the sheet itself is in shadow and only its edge keeps the paper colour */
+[data-theme="dark"] .band-pink, [data-theme="dark"] .band-yellow, [data-theme="dark"] .post-more { --band: hsl(232, 40%, 17%); background: var(--band); border-top: 1rem solid hsl(346, 76%, 88%); }
+[data-theme="dark"] .band-yellow, [data-theme="dark"] .post-more { border-top-color: hsl(48, 88%, 78%); }
+[data-theme="dark"] .band-pink { --bg-elevated: hsl(232, 46%, 11%); }
 [data-theme="ambient"] .band-pink { --bg-elevated: hsl(38, 90%, 97%); }
 
 .band-ink {
@@ -417,19 +420,7 @@ button {
 .facts dt { color: var(--muted); }
 .facts dd { grid-column: 2; margin: 0; }
 
-.aim {
-  grid-column: 1 / -1;
-  margin: 6rem 0 0;
-  font-size: var(--text-display);
-  line-height: var(--lh-display);
-  font-weight: 600;
-  font-stretch: 62%;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-  text-wrap: balance;
-}
-
-/* Experience and smaller work */
+/* Experience */
 .ledger-row {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.2fr);
@@ -440,18 +431,23 @@ button {
 }
 
 .ledger-row:last-child { border-bottom: 1px solid var(--rule-strong); }
-.work-row { grid-template-columns: 12rem minmax(0, 1fr) auto; }
 .ledger-period { color: var(--muted); font-variant-numeric: tabular-nums; }
-.ledger h3, .work-title, .record-event h3 { margin: 0; font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em; }
-.work-row h3 { margin-bottom: 0.5rem; }
-.work-row p { max-width: 40rem; margin: 0; color: var(--ink-secondary); }
+.ledger h3, .record-event h3, .learning dt { margin: 0; font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em; }
 .ledger-org, .ledger-desc { margin: 0; color: var(--ink-secondary); }
 
 /* Work */
-.work-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--gap-lg); align-items: center; margin-bottom: 6rem; }
+.work-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--gap-lg); align-items: center; }
+.work-feature + .work-feature { margin-top: 8rem; }
 .work-feature.is-grown { grid-template-columns: minmax(0, 1fr); }
-.work-title { margin-bottom: 1rem; }
+.work-title { margin: 0 0 1.5rem; font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: 600; font-stretch: 75%; letter-spacing: -0.02em; text-wrap: balance; }
 .work-desc { margin: 0 0 1.5rem; max-width: 40rem; color: var(--ink-secondary); }
+
+/* An edit Humanizer made: the pencil crosses words out, the carbon pen writes them in */
+.edit { margin: 0; padding: 2.5rem; color: var(--paper-ink); background: hsl(0, 0%, 100%); box-shadow: 0 24px 32px -24px hsla(232, 52%, 17%, 0.4); }
+.edit-text { --strike: 1; margin: 0 0 2rem; font-size: var(--text-title); line-height: 2.5rem; }
+.edit del { color: hsl(232, 18%, 40%); text-decoration: none; background: linear-gradient(hsl(4, 74%, 48%), hsl(4, 74%, 48%)) 0 55% / calc(var(--strike) * 100%) 2px no-repeat; }
+.edit ins { font-family: var(--font-hand); color: hsl(232, 70%, 38%); text-decoration: none; opacity: var(--strike); }
+.edit figcaption { padding-top: 1rem; border-top: 1px solid hsla(232, 52%, 17%, 0.18); color: hsl(232, 26%, 30%); }
 
 /* Interactive Terminal Panel */
 .terminal {
@@ -626,17 +622,17 @@ button {
    Debate: the year stays put while its results pass
    ========================================================================== */
 
-.year { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); gap: var(--gap-lg); border-top: 1px solid var(--rule); }
+.year { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--gap-lg); border-top: 1px solid var(--rule); }
 
 .year-number {
   position: sticky;
   top: calc(var(--header-h) + 2rem);
   align-self: start;
   margin: 2rem 0;
-  font-size: var(--text-display);
-  line-height: var(--lh-display);
+  font-size: var(--text-heading);
+  line-height: var(--lh-heading);
   font-weight: 600;
-  font-stretch: 62%;
+  font-stretch: 75%;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -651,38 +647,11 @@ button {
 .record-note { max-width: 46rem; margin: 3rem 0 0; color: var(--muted); }
 .ringed { position: relative; margin-inline: 0.5rem; font-weight: 600; white-space: nowrap; color: var(--ink); }
 
-/* ==========================================================================
-   Learning: three copies from the book, each sliding over the last
-   ========================================================================== */
-
-.sheet {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem + var(--n, 0) * 1rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  gap: var(--gap-lg);
-  align-items: center;
-  min-height: 24rem;
-  margin-bottom: 2rem;
-  padding: 3rem;
-  color: var(--ink);
-  background: var(--bg-elevated);
-  box-shadow: 0 0 0 1px var(--rule), 0 -8px 24px -16px hsla(232, 52%, 10%, 0.4);
-}
-
-.sheet:nth-child(2) { --n: 1; background: var(--pink); }
-.sheet:nth-child(3) { --n: 2; background: var(--yellow); margin-bottom: 0; }
-.sheet h3 { margin: 0 0 1rem; font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: 600; font-stretch: 75%; letter-spacing: -0.02em; }
-.sheet p { margin: 0; max-width: 32rem; color: var(--ink-secondary); }
-
-.pillar-figure {
-  --hairline-plate: var(--bg-elevated);
-  --hairline-hi: var(--accent);
-  --hairline-edge: var(--ink);
-  --hairline-mid: var(--ink-secondary);
-  --hairline-lo: var(--rule-strong);
-  aspect-ratio: 5 / 4;
-}
+/* Learning */
+.learning { margin: 0; }
+.learning > div { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 0.5rem 2rem; padding-block: 1.5rem; align-items: baseline; border-top: 1px solid var(--rule-strong); }
+.learning > div:last-child { border-bottom: 1px solid var(--rule-strong); }
+.learning dd { margin: 0; max-width: 40rem; color: var(--ink-secondary); }
 
 /* ==========================================================================
    Duplicate Invoice Checker
@@ -716,7 +685,7 @@ button {
   font-variant-numeric: inherit;
   color: inherit;
   background: transparent;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--field);
   border-radius: var(--radius);
   transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
@@ -724,7 +693,7 @@ button {
 .invoices thead th:nth-child(n + 3) { padding-inline: 1rem; }
 .invoices td:last-child input { text-align: right; }
 .invoices thead th:last-child { padding-right: 1.5rem; }
-.invoices input:hover { border-color: var(--rule-strong); }
+.invoices input:hover { border-color: var(--ink); }
 .invoices .is-match input { border-color: transparent; background: var(--flag); color: var(--flag-ink); }
 .invoices input[aria-invalid="true"] { border-color: var(--ink); border-style: dashed; }
 
@@ -767,7 +736,7 @@ button {
 #connect { padding-bottom: 2rem; }
 .connect-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); padding-bottom: 8rem; }
 .connect-grid .section-title { margin-bottom: 1.5rem; }
-.connect-lead { max-width: 30rem; margin: 0; font-size: var(--text-title); line-height: var(--lh-title); }
+.connect-lead { max-width: 30rem; margin: 0 0 2rem; font-size: var(--text-title); line-height: var(--lh-title); }
 .social-list { list-style: none; margin: 0; padding: 0; }
 .social-list li { border-top: 1px solid var(--rule); }
 .social-list li:last-child { border-bottom: 1px solid var(--rule); }
@@ -810,23 +779,24 @@ button {
   .menu-btn { display: inline-flex; }
   .header-right { gap: 0; }
 
-  .about-grid, .work-feature, .connect-grid, .ledger-row, .work-row { grid-template-columns: minmax(0, 1fr); }
+  .about-grid, .work-feature, .connect-grid, .ledger-row, .learning > div { grid-template-columns: minmax(0, 1fr); }
   .about-grid { gap: 3rem; }
-  .aim { margin-top: 2rem; }
-  .work-row .inline-arrow-link { justify-self: start; }
+  .work-feature + .work-feature { margin-top: 5rem; }
+  .edit { padding: 1.5rem; }
   .checker { margin-bottom: 5rem; }
   .checker-head { flex-direction: column; align-items: flex-start; }
-  .checker-body { grid-template-columns: minmax(0, 1fr); }
-  .found { border-left: 0; border-top: 1px solid var(--rule); }
+  /* The count comes first and stays in view, so an edit shows its effect at once */
+  .checker-body { display: flex; flex-direction: column; }
+  .found { display: contents; }
+  .found-count { order: -1; position: sticky; top: var(--header-h); z-index: 1; margin: 0; padding: 1rem; font-size: var(--text-body); line-height: var(--lh-body); letter-spacing: 0; background: var(--bg-elevated); border-bottom: 1px solid var(--rule-strong); }
+  .found-list { margin: 0; padding: 1rem; border-top: 1px solid var(--rule); }
+  .found-controls { margin: 0; padding: 1rem; }
   .latest-list a { grid-template-columns: minmax(0, 1fr); }
   .connect-grid { padding-bottom: 5rem; }
 
   .year { display: block; }
   .year-number { z-index: 1; top: var(--header-h); margin: 0; padding-block: 1rem; font-size: var(--text-heading); line-height: var(--lh-heading); background: var(--band); }
   .record-row { padding-block: 1.5rem; }
-
-  .sheet { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: 0; padding: 2rem 1.5rem; }
-  .pillar-figure { max-width: 15rem; }
 }
 
 @media (max-width: 640px) {
@@ -837,7 +807,6 @@ button {
   .hero-row { display: block; position: relative; }
   /* The photo sits in the space beside "Bari" */
   .hero-photo { position: absolute; right: 0; bottom: calc(100% + 1.5rem + var(--text-display) * 0.9); width: min(36vw, 9rem); }
-  .aim { font-size: 5rem; }
 }
 
 @media (min-width: 641px) and (max-width: 960px) { .hero-photo { width: 12rem; } }
@@ -855,6 +824,14 @@ button {
   .invoices td:last-child { padding: 0; }
 }
 
+@media (max-width: 360px) {
+  .invoices tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr); column-gap: 0.25rem; }
+  .invoices tbody th { grid-column: 1 / -1; grid-row: 1; padding-left: 2rem; }
+  .invoices .line-no { grid-column: 1; grid-row: 1; }
+  .invoices [data-key="invoice_no"] { grid-column: 1; }
+  .invoices input { padding-inline: 0.25rem; }
+}
+
 /* ==========================================================================
    Motion
    ========================================================================== */
@@ -869,5 +846,4 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .sheet { position: static; }
 }

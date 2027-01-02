@@ -24,7 +24,7 @@ for f in sorted((root / "_blog/posts").glob("*.md")):
 assert len({p["slug"] for p in posts} | {"questions"}) == len(posts) + 1, "duplicate slug"
 posts.sort(key=lambda p: p["date"], reverse=True)
 
-NAV = [("Work", "/#work"), ("About", "/#about"), ("Blog", "/blog/"), ("Connect", "/#connect")]
+NAV = [("Work", "/#work"), ("About", "/#about"), ("Experience", "/#experience"), ("Debate", "/#debate"), ("Learning", "/#focus"), ("Blog", "/blog/"), ("Connect", "/#connect")]
 
 CONTROLS = re.search(r'<div class="header-controls".*?</div>', (root / "index.html").read_text(encoding="utf-8"), re.S)[0]  # same buttons as the home page
 
@@ -44,8 +44,8 @@ def page(title, desc, url, main, extra=""):
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/images/ahnaf-bari-zeenan.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{SITE}/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
 {extra}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..100,400..700;1,100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -55,8 +55,8 @@ def page(title, desc, url, main, extra=""):
       document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     }})();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=8">
-  <link rel="stylesheet" href="/blog/blog.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
+  <link rel="stylesheet" href="/blog/blog.css?v=9">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -73,7 +73,7 @@ def page(title, desc, url, main, extra=""):
   <footer class="container footer-bottom blog-footer">
     <span>© Ahnaf Bari Zeenan</span><span>Dhaka, Bangladesh</span><a href="/" class="back-top">Portfolio</a>
   </footer>
-  <script src="/menus.js?v=8" defer></script>
+  <script src="/menus.js?v=9" defer></script>
 </body>
 </html>
 '''
@@ -103,9 +103,9 @@ desc = "Articles by Ahnaf Bari Zeenan, a CA student in Dhaka, on accounting, aud
 
 ABOUT = [
     ("who-is-ahnaf-bari-zeenan", "Who is Ahnaf Bari Zeenan?", "I’m a Chartered Accountancy student at ICAB and an article student at Ali Chowdhury &amp; Co in Dhaka, Bangladesh. I’m also doing a BBA at North South University.", "/#about"),
-    ("what-has-he-built", "What has Ahnaf Bari Zeenan built?", "Two small Python tools. One finds invoices that may have been recorded or paid twice, and the other keeps track of daily expenses.", "/#work"),
-    ("debate-results", "What are Ahnaf Bari Zeenan’s debate results?", "I was joint Best Speaker at college level at the BUTEXDC National Debate Fest 2022. I’ve also debated for North South University, and the results are listed with links to the tournament tabs.", "/#debate"),
-    ("how-to-contact", "How can I contact Ahnaf Bari Zeenan?", "Send me a message on LinkedIn. That works for CA students, people in audit or finance, and anyone who needs a debate coach.", "/#connect"),
+    ("what-has-he-built", "What has Ahnaf Bari Zeenan built?", "Two small Python tools and a free website. One tool finds invoices that may have been recorded or paid twice, and the other keeps track of daily expenses. The website, Humanizer, cuts padding and stock phrases out of AI-written text.", "/#work"),
+    ("debate-results", "What are Ahnaf Bari Zeenan’s debate results?", "I was joint Best Speaker at college level at the BUTEXDC National Debate Fest 2022. I’ve also debated for North South University, and the results are listed with links to the tournaments’ results pages.", "/#debate"),
+    ("how-to-contact", "How can I contact Ahnaf Bari Zeenan?", "Send me a message on LinkedIn or email ahnafbarizeenan@gmail.com. That works for CA students, people in audit or finance, and anyone who needs a debate coach.", "/#connect"),
 ]
 
 def qa(question, answer, link, label, id_=""):
